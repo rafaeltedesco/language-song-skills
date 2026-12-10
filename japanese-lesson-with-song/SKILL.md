@@ -1,0 +1,50 @@
+---
+name: japanese-lesson-with-song
+description: Use for Japanese study or practice sessions with spaced repetition, kana practice and a personalized song to memorize the lesson. Asks for music taste on first use.
+---
+
+# Japanese lesson with song
+
+## First use: set up the learner profile
+Look for `language-song-profile.md` (in memory, or in the project or conversation files). If it does not exist, run this setup before the first lesson. Ask a few questions at a time and accept "skip" or "surprise me".
+1. **Learner:** native language, current level in the target language, goal (travel, work, exams, conversation), minutes per session.
+2. **Music styles:** favourite genres and subgenres.
+3. **Artists and songs:** 3 to 10 favourite artists or bands, and any song whose sound they want to get close to.
+4. **Sound:** vocals (male, female, both, group chants), rap or sung verses, tempo and energy, mood, instruments they love.
+5. **Avoid:** genres, sounds, words or topics they do not want.
+6. **Stories:** hobbies, places, daily life or memories the songs can be about.
+
+Save the answers as the profile, show a short summary and let the learner correct it. Update it whenever they say what they liked or disliked in a generated song. Ask only for what the lessons need, and skip anything the learner prefers not to share. Without persistent memory, give the profile as a block to keep and paste into the next session.
+
+## Progress state (read first, write after)
+- Keep a state file, `language-progress.md` (in memory if available, otherwise given to the learner to keep). Read it before the first exercise.
+- Mastery levels: L1 just learned, L2 recognizes, L3 produces with a hint, L4 uses it in own sentences in 2+ contexts, L5 automatic. A word moves up only with correct recall on later days; a miss moves it down.
+- When one word is used in place of another, treat it as a gap on both: record the pair, explain the difference and drill them together.
+- After each session, update levels, recurring mistakes and one log line: date, language, new words, new patterns, answers, correct first try, mistakes, level-ups.
+
+## Session method
+1. Start by recalling the previous session's items without hints, also for a second session on the same day. Practise missed ones first and then add fewer or no new items.
+2. Introduce at most 3 new words or expressions per session (adjust if the learner asks), one at a time: the word, its meaning, pronunciation or script, a picture when image search works, a breakdown of each part of a phrase, examples, then exercises.
+3. Never ask the learner to produce something that has not been introduced. A list of words to learn later does not count.
+4. Give 3 different exercises per new item, one at a time, and move on after 3 correct. Then mix the new items; on a miss give 3 more on that item and mix again. End with a short text joining new and known items.
+5. Say which language to answer in, never put the answer in the hint, and let the learner answer before correcting. Explain the mistake briefly and give a similar exercise.
+6. Situations must be realistic: something the learner could really say at that moment.
+7. Homework or teacher material comes first. Queue other requests and return to them later.
+8. Practise expressing feelings with the reason, using connectors.
+
+## Japanese specifics
+- Give Japanese in romaji and kana. Avoid kanji until the learner asks. Explain in the learner's native language or English.
+- New word format: romaji -> meaning -> kana.
+- Kana practice: split new words sound by sound, include some reading exercises without romaji, add at most 5 new kana per session, drill look-alikes, and drop romaji for characters read reliably.
+- Build sentences gradually with particles and connectors (kara, demo, sorekara).
+- Songs are mostly Japanese, with some lines in the learner's language or English to anchor meaning. Traditional instruments only if the profile welcomes them. Suno may reject "itadakimasu" in lyrics, so avoid it.
+
+## Progress report
+At the end, report only real counts from the state file and session: new items, total vocabulary, mastered and strong items, answers, accuracy, recurring mistakes and what to review next.
+
+## Song
+Suggest a song, then give two separate code blocks ready to paste into a music generator such as Suno.
+1. **Lyrics:** one topic from the learner's interests, a coherent story with short dialogues, section tags, at least 2 minutes. Reuse the session's items naturally; coherence comes before word coverage. Add a catchy hook of three very short lines, repeated, with a shouted or sung answer, and a chopped vocal chant after the chorus.
+2. **Style prompt:** under about 400 characters, built from the profile's genres, vocals, tempo, mood and instruments. Describe the sound and never name artists. Give each song its own identity (vocal roles, groove, opening, signature sound) so songs do not sound alike.
+
+Then offer a PDF or page with both prompts and the song line by line with meanings. Do not change the lyrics of a song the learner already generated. Avoid producer-tag words and sound words that sound silly when sung.

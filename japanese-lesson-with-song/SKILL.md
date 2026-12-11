@@ -42,6 +42,9 @@ Save the answers as the profile, show a short summary and let the learner correc
 - Build sentences gradually with particles and connectors (kara, demo, sorekara).
 - Songs are mostly Japanese, with some lines in the learner's language or English to anchor meaning. Traditional instruments only if the album's style welcomes them. Suno may reject "itadakimasu" in lyrics, so avoid it.
 
+## Grammar
+When a phrase brings a new rule (a conjugation, verb form, ending, particle or structure), teach the rule before using the phrase in an exercise or song: how it is built from something the learner already knows, what it means, and how it differs from forms they know. Then give 3 exercises on the rule with different words, one at a time, and bring it back in the mix and final text. A phrase memorized from a song does not count as knowing the rule.
+
 ## Album styles
 Music style belongs to each album (theme), not to the learner as a whole. When a new theme or album starts, ask which style they want, offering to keep the style of an earlier album, and ask for reference artists or songs. Also ask about vocals, energy, instruments and anything to avoid if they have not said. Record the style per album. Songs in the same album keep it, with small variations in opening, vocals and details. If the music generator suggests a style or title they like better, record that.
 

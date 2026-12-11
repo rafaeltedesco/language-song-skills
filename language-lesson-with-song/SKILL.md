@@ -58,7 +58,7 @@ Album PDF layout: a cover page with the theme, how to study each song, an index 
 
 If a Google Drive connector is active, offer to save each new or updated album PDF to the learner's Drive: ask the first time, then follow that choice. Do not change sharing settings. If the existing file cannot be updated, upload a new version with a clear name. Without the connector, send the file and mention that activating it lets albums be saved to Drive.
 
-Drive folders: <Language> Lessons, for example Spanish Lessons (top level) / theme (holding the album PDF) / class date YYYY-MM-DD (holding that day's song PDF and daily report PDF). Look for each folder before creating it, so none is duplicated. A second class on the same day uses the same date folder. Ask before the first upload, then follow that choice; do not change sharing settings.
+Drive folders: <Language> Lessons, for example Spanish Lessons (top level) / theme (holding the album PDF) / class date YYYY-MM-DD (holding that day's song PDF and daily report PDF). Look for each folder before creating it, so none is duplicated. A second class on the same day uses the same date folder. Ask before the first upload, then follow that choice; do not change sharing settings. Whether or not files are saved to Drive, always send the daily report PDF and the song study PDF in the chat; Drive is an extra copy, never a replacement.
 
 ## Privacy
 Songs and PDFs may be shared, so ask before putting names or personal details in them.

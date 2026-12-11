@@ -1,6 +1,6 @@
 # Language lessons with songs: Claude skills
 
-Study a language with spaced repetition, then get lyrics and a style prompt for a song (for example in Suno) made to your music taste.
+Study a language with spaced repetition, then get lyrics and a style prompt for a song (for example in Suno) in a music style you choose for each theme album.
 
 | Skill | What it does |
 |---|---|
@@ -13,6 +13,6 @@ Study a language with spaced repetition, then get lyrics and a style prompt for 
 2. In Claude, open the skills settings and upload it (availability depends on your plan and organization).
 3. Say "Start Japanese lesson", "Start English lesson" or name the language you want to study.
 
-On first use the skill asks about your level, favourite music styles, artists and story topics. Turn memory on so your profile and progress carry over between chats.
+On first use the skill asks about your level and story topics. For each new theme album it asks which music style you want (or whether to keep an earlier one) and for reference artists or songs. Turn memory on so your profile and progress carry over between chats.
 
 Each class has a theme you pick from three suggestions, and songs of the same theme build up an album PDF with study notes. Each class also ends with a daily report PDF (progress graphs, words by level, mistakes to review). With the Google Drive connector, files are organised as `<Language> Lessons / theme / date`. Claude asks before starting a topic, so you can skip what you are not in the mood for.

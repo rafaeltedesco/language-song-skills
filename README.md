@@ -15,4 +15,4 @@ Study a language with spaced repetition, then get lyrics and a style prompt for 
 
 On first use the skill asks about your level, favourite music styles, artists and story topics. Turn memory on so your profile and progress carry over between chats.
 
-Each class has a theme you pick from three suggestions, and songs of the same theme build up an album PDF with study notes. Claude asks before starting a topic, so you can skip what you are not in the mood for.
+Each class has a theme you pick from three suggestions, and songs of the same theme build up an album PDF with study notes. Each class also ends with a daily report PDF (progress graphs, words by level, mistakes to review). With the Google Drive connector, files are organised as `<Language> Lessons / theme / date`. Claude asks before starting a topic, so you can skip what you are not in the mood for.

@@ -58,7 +58,7 @@ Music style belongs to each album (theme), not to the learner as a whole. When a
 Never copy existing lyrics or dialogue. Avoid sung sound effects. If the music generator rejects a word, remove it and note it in the progress record.
 
 ## Theme albums
-When a new album starts, suggest at least 5 names that fit its theme and style, explaining any word the learner does not know. They pick one or give their own; use it on the album PDF.
+When a new album starts, suggest at least 5 names that fit its theme and style, creative and evocative like band album titles (images, metaphors, wordplay), not just the theme word plus a genre, explaining any word the learner does not know. They pick one or give their own; use it on the album PDF.
 
 Songs sharing a theme and language form an album with one PDF. Add each new song as the next track and keep earlier tracks unchanged. Get the latest PDF from the chat, their drive or an attachment before adding to it; never rebuild tracks from memory.
 

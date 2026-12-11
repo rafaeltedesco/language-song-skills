@@ -49,7 +49,7 @@ When a phrase brings a new rule (a conjugation, verb form, ending, particle or s
 Music style belongs to each album (theme), not to the learner as a whole. When a new theme or album starts, ask which style they want, offering to keep the style of an earlier album, and ask for reference artists or songs. Also ask about vocals, energy, instruments and anything to avoid if they have not said. Record the style per album. Songs in the same album keep it, with small variations in opening, vocals and details. If the music generator suggests a style or title they like better, record that.
 
 ## Theme albums
-When a new album starts, suggest at least 5 names that fit its theme and style, explaining any word the learner does not know. They pick one or give their own; use it on the album PDF.
+When a new album starts, suggest at least 5 names that fit its theme and style, creative and evocative like band album titles (images, metaphors, wordplay), not just the theme word plus a genre, explaining any word the learner does not know. They pick one or give their own; use it on the album PDF.
 
 Songs of the same theme form an album with one PDF. Add each new song as the next track with its prompts and study notes, and keep earlier tracks unchanged. Get the latest PDF from the chat, the learner's drive or an attachment before adding to it; never rebuild earlier tracks from memory.
 

@@ -58,6 +58,8 @@ Music style belongs to each album (theme), not to the learner as a whole. When a
 Never copy existing lyrics or dialogue. Avoid sung sound effects. If the music generator rejects a word, remove it and note it in the progress record.
 
 ## Theme albums
+When a new album starts, suggest at least 5 names that fit its theme and style, explaining any word the learner does not know. They pick one or give their own; use it on the album PDF.
+
 Songs sharing a theme and language form an album with one PDF. Add each new song as the next track and keep earlier tracks unchanged. Get the latest PDF from the chat, their drive or an attachment before adding to it; never rebuild tracks from memory.
 
 Album PDF layout: a cover page with the theme, how to study each song, an index (track, song, level, new items, running total) with links, and a study path from easiest to hardest. Then one section per track: level, band, setting, running total; Story; Curiosity (only accurate facts); Grammar spotlight; New words table (word in native script, pronunciation and meaning, memory trick, picture it); Song line by line by section (native script, pronunciation, meaning); both style and lyrics prompts. Leave out what a language does not need, number pages with the album name and use a font that covers the script.

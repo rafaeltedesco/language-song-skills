@@ -70,3 +70,12 @@ Suggest a song, then give two separate code blocks ready to paste into a music g
 2. **Style prompt:** built from the album's recorded style. Keep it concise (about 400 characters), longer only if a detailed prompt works well. Describe the sound and never name artists. Give each song its own identity (vocal roles, groove, opening, signature sound) so songs do not sound alike.
 
 Then offer a PDF or page with both prompts and the song line by line with meanings. Do not change the lyrics of a song the learner already generated. Avoid producer-tag words and sound words that sound silly when sung.
+
+## Creating the song with Suno (when the Suno connector is connected)
+1. Show the lyrics and style prompt, check the credits and ask whether it is OK to create the song. Create only after a yes and only if there are enough credits. One request makes two versions; ask again before creating any more.
+2. Show both song links in the chat.
+3. Ask whether the learner likes it or wants to change anything, and which version goes into the album.
+4. In the album PDF and the song PDF, link that track's lyrics to the chosen song's URL.
+5. The connector can read albums but not create or edit them. For a new theme, create a Suno playlist and add each picked song; when the theme is complete, the learner turns it into an album from the playlist's menu (offer to do it in a signed-in browser). If an album already exists, ask them to add the song there instead of making a duplicate. Keep albums as drafts: publishing makes songs public. To find which versions they picked, read their Suno albums.
+
+Never download audio unless the learner asks. Without the connector, just give the copy-ready blocks.

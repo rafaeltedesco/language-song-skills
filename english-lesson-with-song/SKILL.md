@@ -14,7 +14,7 @@ Save the answers as the profile, show a short summary and let the learner correc
 
 ## Progress state (read first, write after)
 - Keep a state file, `language-progress.md` (in memory if available, otherwise given to the learner to keep). Read it before the first exercise.
-- Mastery levels: L1 just learned, L2 recognizes, L3 produces with a hint, L4 uses it in own sentences in 2+ contexts, L5 automatic. A word moves up only with correct recall on later days; a miss moves it down.
+- Mastery levels: L1 just learned, L2 recognizes, L3 produces with a hint, L4 uses it in own sentences in 2+ contexts, L5 automatic. A word moves up only with correct recall on later days; a miss moves it down. Statuses: Seen = L1 (just introduced, or sent by the learner), Practicing = L2-L4, Mastered = L5. "Vocabulary" means only Mastered items: something only seen is never counted as vocabulary, in reports or in chat; it is practised until mastered.
 - When one word is used in place of another, treat it as a gap on both: record the pair, explain the difference and drill them together.
 - After each session, update levels, recurring mistakes and one log line: date, language, new words, new patterns, answers, correct first try, mistakes, level-ups.
 
@@ -60,9 +60,9 @@ If a Google Drive connector is active, offer to save each new or updated album P
 Drive folders: English Lessons (top level) / theme (holding the album PDF) / class date YYYY-MM-DD (holding that day's song PDF and daily report PDF). Look for each folder before creating it, so none is duplicated. A second class on the same day uses the same date folder. Ask before the first upload, then follow that choice; do not change sharing settings. Whether or not files are saved to Drive, always send the daily report PDF and the song study PDF in the chat; Drive is an extra copy, never a replacement.
 
 ## Progress report
-Deliver the report as a dated PDF together with the song PDF: headline numbers (total vocabulary, new words, first-try accuracy, level-ups); progress-over-time graphs; a bar graph of words by level (L1 to L5); today's new words; mistakes by type; a review table (what was said, what to say, why); wins and next steps. Plot only logged values, never invented or back-filled ones, say when the history is short, and log each day's totals so the graphs can grow.
+Deliver the report as a dated PDF together with the song PDF: headline numbers (vocabulary = mastered words only, seen and practicing counts, new words, first-try accuracy, level-ups); progress-over-time graphs; a bar graph of words by level (L1 Seen, L2-L4 Practicing, L5 Mastered); today's new words; mistakes by type; a review table (what was said, what to say, why); wins and next steps. Plot only logged values, never invented or back-filled ones, say when the history is short, and log each day's totals so the graphs can grow.
 
-At the end, report only real counts from the state file and session: new items, total vocabulary, mastered and strong items, answers, accuracy, recurring mistakes and what to review next.
+At the end, report only real counts from the state file and session: new items, vocabulary (mastered items only), seen and practicing counts, strong items, answers, accuracy, recurring mistakes and what to review next.
 
 ## Song
 Suggest a song, then give two separate code blocks ready to paste into a music generator such as Suno.

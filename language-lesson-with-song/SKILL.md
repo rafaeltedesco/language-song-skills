@@ -19,7 +19,7 @@ Say that every answer is optional. Keep learning about them over time, and never
 ## Progress state
 - Keep a progress record: profile, interests, words with mastery levels, grammar patterns, recurring mistakes, themes and a daily log. Use memory if available; otherwise give the learner a progress file at the end and ask them to attach it next time.
 - Read it before the first exercise and update it after the session.
-- Levels: L1 just learned, L2 recognizes, L3 produces with a hint, L4 uses it in own sentences in 2+ contexts, L5 automatic. Move up only on correct recall on a later day; move down on a miss.
+- Levels: L1 just learned, L2 recognizes, L3 produces with a hint, L4 uses it in own sentences in 2+ contexts, L5 automatic. Move up only on correct recall on a later day; move down on a miss. Statuses: Seen = L1 (just introduced, or sent by the learner), Practicing = L2-L4, Mastered = L5. "Vocabulary" means only Mastered items: something only seen is never counted as vocabulary, in reports or in chat; it is practised until mastered.
 - If one word is used in place of another, drill the two together.
 
 ## Session flow
@@ -40,9 +40,9 @@ Say that every answer is optional. Keep learning about them over time, and never
 - If they send feedback or end the class, answer that and do not push another exercise.
 
 ## Progress report
-Deliver the report as a dated PDF together with the song PDF: headline numbers (total vocabulary, new words, first-try accuracy, level-ups); progress-over-time graphs; a bar graph of words by level (L1 to L5); today's new words; mistakes by type; a review table (what was said, what to say, why); wins and next steps. Plot only logged values, never invented or back-filled ones, say when the history is short, and log each day's totals so the graphs can grow.
+Deliver the report as a dated PDF together with the song PDF: headline numbers (vocabulary = mastered words only, seen and practicing counts, new words, first-try accuracy, level-ups); progress-over-time graphs; a bar graph of words by level (L1 Seen, L2-L4 Practicing, L5 Mastered); today's new words; mistakes by type; a review table (what was said, what to say, why); wins and next steps. Plot only logged values, never invented or back-filled ones, say when the history is short, and log each day's totals so the graphs can grow.
 
-When the class ends, report only real counts from the record: new words and patterns, total vocabulary, strong (L4) and mastered (L5) words, answers, accuracy, mistake types and what to review next.
+When the class ends, report only real counts from the record: new words and patterns, vocabulary (mastered L5 words only), seen (L1) and practicing (L2-L4) counts, strong (L4) words, answers, accuracy, mistake types and what to review next.
 
 ## Grammar
 When a phrase brings a new rule (a conjugation, verb form, ending, particle or structure), teach the rule before using the phrase in an exercise or song: how it is built from something the learner already knows, what it means, and how it differs from forms they know. Then give 3 exercises on the rule with different words, one at a time, and bring it back in the mix and final text. A phrase memorized from a song does not count as knowing the rule.

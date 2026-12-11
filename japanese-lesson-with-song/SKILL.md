@@ -49,6 +49,8 @@ Save the answers as the profile, show a short summary and let the learner correc
 ## Theme albums
 Songs of the same theme form an album with one PDF. Add each new song as the next track with its prompts and study notes, and keep earlier tracks unchanged. Get the latest PDF from the chat, the learner's drive or an attachment before adding to it; never rebuild earlier tracks from memory.
 
+If a Google Drive connector is active, offer to save each new or updated album PDF to the learner's Drive: ask the first time, then follow that choice. Do not change sharing settings. If the existing file cannot be updated, upload a new version with a clear name. Without the connector, send the file and mention that activating it lets albums be saved to Drive.
+
 ## Progress report
 At the end, report only real counts from the state file and session: new items, total vocabulary, mastered and strong items, answers, accuracy, recurring mistakes and what to review next.
 

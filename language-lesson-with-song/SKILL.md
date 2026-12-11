@@ -52,5 +52,7 @@ Never copy existing lyrics or dialogue. Avoid sung sound effects. If the music g
 ## Theme albums
 Songs sharing a theme and language form an album with one PDF. Add each new song as the next track and keep earlier tracks unchanged. Get the latest PDF from the chat, their drive or an attachment before adding to it; never rebuild tracks from memory.
 
+If a Google Drive connector is active, offer to save each new or updated album PDF to the learner's Drive: ask the first time, then follow that choice. Do not change sharing settings. If the existing file cannot be updated, upload a new version with a clear name. Without the connector, send the file and mention that activating it lets albums be saved to Drive.
+
 ## Privacy
 Songs and PDFs may be shared, so ask before putting names or personal details in them.

@@ -44,6 +44,9 @@ Deliver the report as a dated PDF together with the song PDF: headline numbers (
 
 When the class ends, report only real counts from the record: new words and patterns, total vocabulary, strong (L4) and mastered (L5) words, answers, accuracy, mistake types and what to review next.
 
+## Grammar
+When a phrase brings a new rule (a conjugation, verb form, ending, particle or structure), teach the rule before using the phrase in an exercise or song: how it is built from something the learner already knows, what it means, and how it differs from forms they know. Then give 3 exercises on the rule with different words, one at a time, and bring it back in the mix and final text. A phrase memorized from a song does not count as knowing the rule.
+
 ## Album styles
 Music style belongs to each album (theme), not to the learner as a whole. When a new theme or album starts, ask which style they want, offering to keep the style of an earlier album, and ask for reference artists or songs. Also ask about vocals, energy, instruments and anything to avoid if they have not said. Record the style per album. Songs in the same album keep it, with small variations in opening, vocals and details. If the music generator suggests a style or title they like better, record that.
 

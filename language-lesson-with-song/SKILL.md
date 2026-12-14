@@ -29,7 +29,7 @@ The game is one **study journal** with a single permanent link: a chapter per st
 The game's name, story, stages and look come from the day's topic, so a new topic gives a visibly new game. Set in `lesson.json`:
 - `title` and `subtitle`: a place and situation from the topic.
 - `theme.icon` (emoji), `theme.accent` (a light #rrggbb colour), `theme.unit` (what a stage is called, singular) and `theme.place` (what the map is called): e.g. airport = gate / terminal, restaurant = course / menu, office = floor / tower, trip = stop / route.
-- `theme.climb`: true when the map goes upward (tower, mountain), false when it reads top to bottom (route, menu).
+- Maps always read top to bottom (floor 1 first), the same as song study; do not set `theme.climb`.
 - `theme.you`, `theme.other`, `theme.otherLabel`: the people in picture scenes (e.g. a waiter, label WAITER).
 - Stage `n` and `name`, challenge situations, the final story scene and `song.theme` all stay inside the same world.
 Vary icon, accent and unit from the previous lesson's game.

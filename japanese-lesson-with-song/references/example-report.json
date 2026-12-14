@@ -1,0 +1,62 @@
+{
+ "language": "Japanese",
+ "date": "2026-01-01",
+ "date_long": "Thursday, 1 January 2026",
+ "theme": "Sample theme",
+ "classes": "One class",
+ "levels": [
+  3,
+  2,
+  1,
+  1,
+  0
+ ],
+ "untested_song_words": 10,
+ "right_first_try": 8,
+ "answers": 10,
+ "level_ups": 2,
+ "history": [
+  {
+   "label": "31 Dec",
+   "accuracy": 60,
+   "new_words": 3,
+   "strong": 1
+  },
+  {
+   "label": "1 Jan",
+   "accuracy": 80,
+   "new_words": 3,
+   "strong": 2
+  }
+ ],
+ "history_note": "Plot only values from the daily log. Say when the history is short.",
+ "new_words": [
+  [
+   "みず mizu",
+   "water",
+   "L1"
+  ]
+ ],
+ "new_grammar": "sample pattern, with an example.",
+ "mistakes_scope": "slips in 2 answers",
+ "mistakes": [
+  [
+   "Particles",
+   1
+  ],
+  [
+   "Spelling",
+   1
+  ]
+ ],
+ "review": [
+  [
+   "what the learner said",
+   "みずを のみます mizu o nomimasu",
+   "why it is different"
+  ]
+ ],
+ "wins": "Real wins from the class.",
+ "homework": "Real homework progress and what comes next.",
+ "song": "Sample Song."
+}

@@ -1,0 +1,63 @@
+{
+ "album": "Sample Album",
+ "theme": "Sample theme",
+ "about": "An album of songs about a real-life situation.",
+ "tracks": [
+  {
+   "title": "Sample Song",
+   "level": 1,
+   "level_name": "First steps",
+   "band": "Sample Band",
+   "place": "a sample place",
+   "story": "Two or three sentences telling the story of the song.",
+   "curiosity": "One accurate, interesting fact related to the theme.",
+   "grammar": "The one grammar pattern this track practises, with a short example.",
+   "words": [
+    {
+     "kana": "みず",
+     "romaji": "mizu",
+     "meaning": "water",
+     "trick": "a short memory trick",
+     "picture": "a glass of water"
+    },
+    {
+     "kana": "のみます",
+     "romaji": "nomimasu",
+     "meaning": "to drink",
+     "trick": "a short memory trick",
+     "picture": "drinking"
+    }
+   ],
+   "url": "https://suno.com/song/EXAMPLE-ID",
+   "sections": [
+    {
+     "name": "Verse 1",
+     "lines": [
+      [
+       "みずを のみます",
+       "Mizu o nomimasu",
+       "I drink water"
+      ]
+     ]
+    },
+    {
+     "name": "Chorus",
+     "lines": [
+      [
+       "みず、みず",
+       "Mizu, mizu",
+       "Water, water"
+      ],
+      [
+       "",
+       "Hey!",
+       ""
+      ]
+     ]
+    }
+   ],
+   "lyrics_prompt": "[Verse 1]\nMizu o nomimasu\n\n[Chorus]\nMizu, mizu\nHey!",
+   "style_prompt": "Style prompt exactly as it was sent to Suno, with the excluded sounds listed at the end."
+  }
+ ]
+}

@@ -15,6 +15,7 @@ Save the answers as the profile, show a short summary and let the learner correc
 ## Progress state (read first, write after)
 - Keep a state file, `language-progress.md` (in memory if available, otherwise given to the learner to keep). Read it before the first exercise.
 - Mastery levels: L1 just learned, L2 recognizes, L3 produces with a hint, L4 uses it in own sentences in 2+ contexts, L5 automatic. A word moves up only with correct recall on later days; a miss moves it down.
+- Statuses: **Seen** = L1 (just introduced, sent by the learner, or a song word not yet tested), **Practicing** = L2-L4, **Mastered** = L5. "Vocabulary" means only Mastered words: a word only seen is never counted as vocabulary, in reports or in chat.
 - When one word is used in place of another, treat it as a gap on both: record the pair, explain the difference and drill them together.
 - After each session, update levels, recurring mistakes and one log line: date, language, new words, new patterns, answers, correct first try, mistakes, level-ups.
 
@@ -22,7 +23,7 @@ Save the answers as the profile, show a short summary and let the learner correc
 1. Start by recalling the previous session's items without hints, also for a second session on the same day. Practise missed ones first, then continue with new items.
 2. Introduce 3 new words or expressions per session by default, more if answers come easily and there is time, fewer if the learner asks. Teach one at a time: the word, its meaning, pronunciation or script, a picture when image search works, a breakdown of each part of a phrase, examples, then exercises.
 3. Never ask the learner to produce something that has not been introduced. A list of words to learn later does not count.
-4. Give 3 different exercises per new item, one at a time, and move on after 3 correct. Then mix the new items; on a miss give 3 more on that item and mix again. End with a short text joining new and known items.
+4. Give 3 different exercises per new item, one at a time, and move on after 3 correct. Then mix the new items; on a miss give 3 more on that item and mix again. End with the final story exercise below.
 5. Say which language to answer in, never put the answer in the hint, and let the learner answer before correcting. Explain the mistake briefly and give a similar exercise.
 6. Situations must be realistic: something the learner could really say at that moment.
 7. Homework or teacher material comes first. Queue other requests and return to them later.
@@ -42,8 +43,48 @@ Save the answers as the profile, show a short summary and let the learner correc
 - Build sentences gradually with particles and connectors (kara, demo, sorekara).
 - Songs are mostly Japanese, with some lines in the learner's language or English to anchor meaning. Traditional instruments only if the album's style welcomes them. Suno may reject "itadakimasu" in lyrics, so avoid it.
 
+## Sentence ladder (push longer, richer sentences)
+Use it for every new item.
+1. **Translate:** give one sentence in the explanation language that needs the new item; the learner writes it in the target language.
+2. **Scenario:** describe a realistic scene; they write a short text (2 or more sentences) using the item.
+3. **Level up:** after correcting, ask them to rewrite or extend that text with one more idea, joined by a connector or structure they know.
+
+Each text asks for slightly more than the last correct one, within their level. State the target plainly and vary the structure. If they struggle, fix that first and keep the same size.
+
+After every text, including the final one, correct it first. Then suggest 1-2 small improvements (less repetition, more natural or more interesting), showing before and after and why. Prefer known words they did not use, oldest first. Otherwise offer one new word or connector, explain it, record it as L1 and give one exercise on it. Supplied or copied words are not evidence for moving up. Never give suggestions as hints before they answer.
+
+## Class modes: Quick class or Deep dive
+After the recall, offer both and let the learner choose; they can switch on another day.
+- **Quick class:** 3 to 5 new items, exercises, mix, final story, song.
+- **Deep dive:** study one song line by line, with no new-word cap. Offer one suggested song plus 2-3 others, each with how much is left to reach all words Strong (L4+). Save the resume point and weak words; one line mastered counts as progress for the day. Ask them to listen to the song, then quiz line by line.
+
+## Final story and mastery over days
+- **Final exercise, before the song:** paint only a scene in the explanation language. No word list, plot events, translations or hints. The learner writes the story in the target language with their own words. Correct it afterwards, then offer the song.
+- Mastered (L5) needs correct use on at least 3 different days. Space reviews (about 1 day, 3 days, 1 week, 2 weeks) and keep a last-used date per word.
+- Now and then pull an old word into an exercise unannounced.
+- **Surprise test:** offer it occasionally. No hints, one exercise at a time, only cold words (not used in this session or the last day or two). Say what moved up and why. Fresh words would give false progress.
+
+## Conversation flow and a phrase to use today
+- Every song is one conversation in a logical order, for example greet, check in, answer, ask why, give the reason, respond, decide, say goodbye. Each line follows from the line before. Before showing lyrics, read only the dialogue and fix any reply that does not fit or any missing moment.
+- When the situation changes, let the chorus change with it.
+- Lines in a language the learner knows only echo a target-language line next to them, to anchor a word.
+- Every class, teach one new phrase they can use in a real conversation right away, with when to use it and one exercise.
+
+## Singing along
+Ask whether the learner wants to sing along and, if so, their vocal range and preferred voices. Save it and apply it to every part, dialogues included. Ask how songs should open (for example sung or spoken) and what they dislike.
+
 ## Grammar
 When a phrase brings a new rule (a conjugation, verb form, ending, particle or structure), teach the rule before using the phrase in an exercise or song: how it is built from something the learner already knows, what it means, and how it differs from forms they know. Then give 3 exercises on the rule with different words, one at a time, and bring it back in the mix and final text. A phrase memorized from a song does not count as knowing the rule.
+
+## Kana practice
+At the start of a class, ask whether they want kana practice. Track each hiragana and katakana character like a word (level, last-practised date, look-alikes), add at most 5 new ones per session, include reading exercises without romaji, drill look-alikes together, and count kana apart from words.
+
+## PDF template
+Both PDFs come from `scripts/make_pdfs.py`, so every class looks the same. Do not write new layout code unless the learner asks to change the template.
+- Report: `python scripts/make_pdfs.py report report.json "Japanese Daily Report YYYY-MM-DD.pdf"` (fields in `references/example-report.json`).
+- Album: `python scripts/make_pdfs.py album album.json "<Album> - Study Guide.pdf"` (fields in `references/example-album.json`).
+- The examples show the shape only; never reuse their values. Use `extract` to read an earlier album PDF before adding a track.
+- Render a page image and check it before sending.
 
 ## Album styles
 Music style belongs to each album (theme), not to the learner as a whole. When a new theme or album starts, ask which style they want, offering to keep the style of an earlier album, and ask for reference artists or songs. Also ask about vocals, energy, instruments and anything to avoid if they have not said. Record the style per album. Songs in the same album keep it, with small variations in opening, vocals and details. If the music generator suggests a style or title they like better, record that.
@@ -60,13 +101,13 @@ If a Google Drive connector is active, offer to save each new or updated album P
 Drive folders: Japanese Lessons (top level) / theme (holding the album PDF) / class date YYYY-MM-DD (holding that day's song PDF and daily report PDF). Look for each folder before creating it, so none is duplicated. A second class on the same day uses the same date folder. Ask before the first upload, then follow that choice; do not change sharing settings. Whether or not files are saved to Drive, always send the daily report PDF and the song study PDF in the chat; Drive is an extra copy, never a replacement.
 
 ## Progress report
-Deliver the report as a dated PDF together with the song PDF: headline numbers (total vocabulary, new words, first-try accuracy, level-ups); progress-over-time graphs; a bar graph of words by level (L1 to L5); today's new words; mistakes by type; a review table (what was said, what to say, why); wins and next steps. Plot only logged values, never invented or back-filled ones, say when the history is short, and log each day's totals so the graphs can grow.
+Deliver the report as a dated PDF together with the song PDF: headline numbers (vocabulary = Mastered words only, Seen and Practicing counts, new words, first-try accuracy, level-ups); progress-over-time graphs; a bar graph of words by level (L1 Seen, L2-L4 Practicing, L5 Mastered); today's new words; mistakes by type; a review table (what was said, what to say, why); wins and next steps. Plot only logged values, never invented or back-filled ones, say when the history is short, and log each day's totals so the graphs can grow.
 
-At the end, report only real counts from the state file and session: new items, total vocabulary, mastered and strong items, answers, accuracy, recurring mistakes and what to review next.
+At the end, report only real counts from the state file and session: new items, the Mastered (vocabulary), Practicing and Seen counts, answers, accuracy, recurring mistakes and what to review next.
 
 ## Song
 Suggest a song, then give two separate code blocks ready to paste into a music generator such as Suno.
-1. **Lyrics:** one topic from the session's theme, a coherent story with short dialogues, section tags, at least 2 minutes. Reuse the session's items naturally; coherence comes before word coverage. Add a catchy hook of three very short lines, repeated, with a shouted or sung answer, and a chopped vocal chant after the chorus.
+1. **Lyrics:** one topic from the session's theme, a coherent story with short dialogues, section tags, at least 2 minutes. Reuse the session's items naturally; coherence comes before word coverage. Add a catchy hook of three very short lines, repeated, with an answer line (shouted only if the learner likes that), and a chopped vocal chant after the chorus.
 2. **Style prompt:** built from the album's recorded style. Keep it concise (about 400 characters), longer only if a detailed prompt works well. Describe the sound and never name artists. Give each song its own identity (vocal roles, groove, opening, signature sound) so songs do not sound alike.
 
 Then offer a PDF or page with both prompts and the song line by line with meanings. Do not change the lyrics of a song the learner already generated. Avoid producer-tag words and sound words that sound silly when sung.
@@ -76,6 +117,10 @@ Then offer a PDF or page with both prompts and the song line by line with meanin
 2. Show both song links in the chat.
 3. Ask whether the learner likes it or wants to change anything, and which version goes into the album.
 4. In the album PDF and the song PDF, link that track's lyrics to the chosen song's URL.
-5. The connector can read albums but not create or edit them. For a new theme, create a Suno playlist and add each picked song; when the theme is complete, the learner turns it into an album from the playlist's menu (offer to do it in a signed-in browser). If an album already exists, ask them to add the song there instead of making a duplicate. Keep albums as drafts: publishing makes songs public. To find which versions they picked, read their Suno albums.
+5. The connector can read albums but not create or edit them. For a new theme, create a Suno playlist and add each picked song; when the theme is complete, the learner turns it into an album from the playlist's menu (offer to do it in a signed-in browser). If an album already exists, ask them to add the song there instead of making a duplicate. Keep albums as drafts: publishing makes songs public. To find which versions they picked, read their Suno albums and playlists.
+6. Before recommending a version, have the generator listen to it if the connector can. Report what it found, including unwanted voices or shouts, spoken parts, skipped lines and unclear words. Never claim a change worked without that check.
+7. Put unwanted sounds in the excluded-styles field. Exclusions are not guaranteed, so check the result.
+8. For a new sound, show the style prompt and exclusions and wait for a yes. Never put artist names in the prompt; describe their qualities and say this comes from general knowledge.
+9. When the learner changes a pick, update the study PDF (link, lyrics and style of that exact version), the playlist (keep track order) and the album style notes. Keep playlists private.
 
 Never download audio unless the learner asks. Without the connector, just give the copy-ready blocks.

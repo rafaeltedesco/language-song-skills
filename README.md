@@ -11,6 +11,9 @@ Study a language with spaced repetition, then get lyrics and a style prompt for 
 ## Study game
 Each session is played as a game whose theme follows what you study that day: recall, new words, grammar floors, translation, writing with in-game corrections and a free story. Finishing it unlocks a song studio where you choose the style and a male, female or duet voice; the song is then created in the chat. Every skill builds the game from the same template (`assets/game_template.html`, `scripts/build_game.py`). The game needs artifacts; without them the class runs in chat. In-game corrections use the Claude usage of whoever is playing.
 
+## Study journal
+All classes live at one permanent link: a replayable chapter per study day and a searchable vocabulary list marked Seen, Practicing or Mastered, filtered by theme and day, with links to the songs from each album. New words must be typed or built at least 3 times, writing answers grow step by step, and feedback starts with what you got right. A correct word outside your list is added to your vocabulary, never counted as a mistake.
+
 ## Install in Claude
 1. Download the skill's `.zip` from the `dist/` folder.
 2. In Claude, open the skills settings and upload it (availability depends on your plan and organization).

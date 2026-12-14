@@ -84,6 +84,42 @@
      "type": "write",
      "task": "The waiter greets you. Order a drink politely.",
      "min": 1
+    },
+    {
+     "type": "type",
+     "task": "Coffee, please.",
+     "answer": "café por favor",
+     "accept": [
+      "café por favor"
+     ],
+     "id": "drill0"
+    },
+    {
+     "type": "type",
+     "task": "I want coffee.",
+     "answer": "quiero café",
+     "accept": [
+      "quiero café"
+     ],
+     "id": "drill1"
+    },
+    {
+     "type": "type",
+     "task": "Water, please.",
+     "answer": "agua por favor",
+     "accept": [
+      "agua por favor"
+     ],
+     "id": "drill2"
+    },
+    {
+     "type": "type",
+     "task": "I want water.",
+     "answer": "quiero agua",
+     "accept": [
+      "quiero agua"
+     ],
+     "id": "drill3"
     }
    ]
   },
@@ -122,5 +158,6 @@
   "other": "🤵",
   "otherLabel": "WAITER",
   "accent": "#f4b183"
- }
+ },
+ "date": "2026-01-05"
 }

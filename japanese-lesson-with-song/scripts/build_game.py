@@ -73,6 +73,12 @@ def check(L):
                     count += 1
         if count < 3:
             errors.append(f"word {w.get('id')}: produced only {count} time(s); needs 3 type/tiles answers")
+    if len(L["phases"]) > 5:
+        errors.append("too long: at most 5 floors before the song")
+    if len({i for p in L["phases"] for i in p.get("learn", [])}) > 6:
+        errors.append("too many new words: keep a class to 3, never more than 5 (plus one phrase)")
+    if any(c.get("min", 1) > 4 for p in L["phases"] for c in p.get("challenges", [])):
+        errors.append("written answers ask at most 4 sentences")
     story = [c for c in L["phases"][-1].get("challenges", []) if c.get("type") == "story"]
     if len(story) != 1:
         errors.append("the last phase must hold exactly one 'story' challenge")

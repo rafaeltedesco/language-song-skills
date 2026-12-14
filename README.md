@@ -8,6 +8,9 @@ Study a language with spaced repetition, then get lyrics and a style prompt for 
 | `english-lesson-with-song` | English vocabulary, sentence building and corrections |
 | `language-lesson-with-song` | The same method for any language |
 
+## Study game
+Each session is played as a game whose theme follows what you study that day: recall, new words, grammar floors, translation, writing with in-game corrections and a free story. Finishing it unlocks a song studio where you choose the style and a male, female or duet voice; the song is then created in the chat. Every skill builds the game from the same template (`assets/game_template.html`, `scripts/build_game.py`). The game needs artifacts; without them the class runs in chat. In-game corrections use the Claude usage of whoever is playing.
+
 ## Install in Claude
 1. Download the skill's `.zip` from the `dist/` folder.
 2. In Claude, open the skills settings and upload it (availability depends on your plan and organization).

@@ -16,6 +16,9 @@ All classes live at one permanent link: a replayable chapter per study day and a
 
 The journal also has **My words** (add or paste words from anywhere, 3 new ones a day when you open it, tap a word to do the challenge that moves it up a level) and **Progress** (Seen, Practicing and Mastered counts, today, and daily reports).
 
+## Line by line
+Each song in the journal opens as a lyric sheet: one line is open, the rest are blurred, and every right answer unlocks the next. After the last line you can go through it again from memory.
+
 ## Grammar lab
 A journal tab to practise one structure at a time: why it is built that way, examples and short drills. Paste a sentence you saw into **I saw this** and Claude explains it and builds drills from it (this uses the player's Claude usage).
 

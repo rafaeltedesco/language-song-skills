@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the study journal: python build_game.py lessons.json outdir [--keep ID ...] [--status status.json]
+"""Build the study journal: python build_game.py lessons.json outdir [--keep ID ...] [--library library.json]
 lessons.json is one chapter or a list. Writes outdir/index.html and outdir/chapters/<id>.js.
 --keep lists chapter ids already published (from the artifact's file list); their files stay as they are.
 A review chapter needs id, date, title, review:true, language, explainIn, speech, script, words.
@@ -98,11 +98,11 @@ def review(c):
 def main():
     args = sys.argv[1:]
     template = Path(__file__).resolve().parent.parent / "assets" / "game_template.html"
-    keep, status = [], {}
+    keep, library = [], {}
     if "--template" in args:
         i = args.index("--template"); template = Path(args[i + 1]); del args[i:i + 2]
-    if "--status" in args:
-        i = args.index("--status"); status = json.loads(Path(args[i + 1]).read_text(encoding="utf-8")); del args[i:i + 2]
+    if "--library" in args:
+        i = args.index("--library"); library = json.loads(Path(args[i + 1]).read_text(encoding="utf-8")); del args[i:i + 2]
     if "--keep" in args:
         i = args.index("--keep"); keep = args[i + 1:]; del args[i:]
     if len(args) != 2:
@@ -127,7 +127,8 @@ def main():
         if c["id"] not in ids:
             ids.append(c["id"])
     tags = "\n".join(f'<script src="chapters/{i}.js"></script>' for i in ids)
-    tags += "\n<script>window.STATUS=" + json.dumps(status, ensure_ascii=False).replace("<", "\\u003c") + "</script>"
+    (out / "library.js").write_text("window.LIBRARY=" + json.dumps(library, ensure_ascii=False).replace("<", "\\u003c") + ";\n", encoding="utf-8")
+    tags += '\n<script src="library.js"></script>'
     html = template.read_text(encoding="utf-8").replace("{{TITLE}}", re.sub(r"[<>&]", "", f"{language} Study Journal"), 1).replace("{{CHAPTERS}}", tags, 1)
     (out / "index.html").write_text(html, encoding="utf-8")
     print(f"built {out}/index.html with {len(ids)} chapters: {' '.join(ids)}")

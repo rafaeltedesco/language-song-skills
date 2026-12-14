@@ -36,12 +36,17 @@ Each word's `pic` must show that word and nothing that names another word (a doo
 
 ### 3. Phases, tailored to the day's learning goals (put them in `goals`)
 1. Warm-up: recall last session, typed or tiles, no hints (`ordered`).
-2. New words, at most 8 per floor, with `learn` cards and `auto` challenges (match, meaning, script or listen, type). Each new word or phrase is **produced** (typed or built with tiles) at least 3 times, spread over different floors; choice and match do not count. The builder checks this.
+2. New words (3, never more than 5), with `learn` cards and `auto` challenges (match, meaning, script or listen, type). Each new word or phrase is **produced** (typed or built with tiles) at least 3 times, spread over different floors; choice and match do not count. The builder checks this.
 3. One floor per grammar point with its `rules` card, using real situations (choice with `scene` pictures, tiles, type).
 4. Translation floor (`type`): accept every correct variant and the native script.
-5. Writing floor (`write`): the Sentence ladder, translate, then scenario, then a longer text with connectors, raising `min`. The ladder is mandatory: chains of `write` challenges where each step has an `id` and the next has `from` set to it, so the learner's previous answer is prefilled and grows by one idea per step.
+5. Writing (`write`): at most 2 short `write` challenges before the story, on the same floor as the grammar practice. Give the second an `id`/`from` link to the first so the learner grows the answer by one idea.
 6. Last floor: exactly one `story` challenge. Paint only the scene in the explanation language; no target words, plot, hints or glosses.
 `known` lists all words and grammar already taught (copy the whole list from the state file). It is a reference for hints and upgrades, never a limit on what the learner may write. Every new word or rule appears in a card before any challenge uses it. Choose the challenge mix from the recurring mistakes and weak words.
+
+**Keep it light (overrides any rule below that asks for more words, more exercises or longer texts).**
+- A class has at most 4 floors: recall (up to 3 items), 3 new words (never more than 5), using them with one grammar point, and the story. About 20 answers, at most 3 written answers, and a story of 3 sentences. Clearing them unlocks the song; extra practice waits for a later class.
+- Never show a word the learner has not studied, in tasks, corrections or suggestions. A new word always gets its card, explanation and practice first, a few per class.
+- Always point out real mistakes, after saying what was right. Never present a text with mistakes as all correct.
 
 ### 4. Song unlock and order
 Clearing all floors opens the Song studio, where the learner picks style, voice (male, female or both) and a note. Give 2-4 `song.styles`, the album's recorded style first. The order's voice and style override any voice or style default below; if nothing was chosen, use the voice saved in the profile. The page only saves the order: the song is written and created in chat.
@@ -51,7 +56,7 @@ Clearing all floors opens the Song studio, where the learner picks style, voice 
 - Also read `texts` (every submission, even from unfinished floors).
 - Review the written texts yourself; in-game corrections can be wrong.
 - A word used correctly that is not in the state file is never a mistake: add it to the known words.
-- Feedback on writing is encouraging: what was right first, then at most 3 fixes. A rewrite is always optional.
+- Feedback on writing is honest and encouraging: what was right first, then every real mistake (at most 3, most important first). Feedback on writing uses studied words only. A rewrite is always optional.
 - Update the state file and give the daily report. Recognition challenges (choice, match, tiles) support L2 at most; typing from memory supports L3; only words used unprompted in `write` or `story` count toward L4 and L5. All mastery-over-days rules still apply.
 - Then write the lyrics from the order and their story, and follow the Suno steps below, including the credit check before creating.
 
@@ -101,7 +106,7 @@ Use it for every new item.
 
 Each text asks for slightly more than the last correct one, within their level. State the target plainly and vary the structure. If they struggle, fix that first and keep the same size.
 
-After every text, including the final one, correct it first. Then suggest 1-2 small improvements (less repetition, more natural or more interesting), showing before and after and why. Prefer known words they did not use, oldest first. Otherwise offer one new word or connector, explain it, record it as L1 and give one exercise on it. Supplied or copied words are not evidence for moving up. Never give suggestions as hints before they answer.
+After every text, including the final one, correct it first. Then suggest 1-2 small improvements (less repetition, more natural or more interesting), showing before and after and why. Prefer known words they did not use, oldest first. Never suggest a word or connector the learner has not studied: save it for a later class, where it gets a card and practice. Supplied or copied words are not evidence for moving up. Never give suggestions as hints before they answer.
 
 ## Class modes: Quick class or Deep dive
 After the recall, offer both and let the learner choose; they can switch on another day.

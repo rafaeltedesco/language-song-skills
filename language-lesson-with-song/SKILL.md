@@ -118,6 +118,7 @@ After the recall, offer both and let the learner choose; they can switch on anot
 
 ## Conversation flow and a phrase to use today
 - Every song is one conversation in a logical order, for example greet, check in, answer, ask why, give the reason, respond, decide, say goodbye. Each line follows from the line before. Before showing lyrics, read only the dialogue and fix any reply that does not fit or any missing moment.
+- **Story logic check (always, before showing lyrics or creating a song):** read the story as a real scene. Each suggestion or action must follow from what was just said and actually help (a missing chair leads to buying or borrowing one, not to a walk in the park). Check cause and result, place and time, every chorus and the ending, and check again after each edit. If a listener could ask "why would they do that?", rewrite it. Words to review never justify an illogical turn.
 - When the situation changes, let the chorus change with it.
 - Lines in a language the learner knows only echo a target-language line next to them, to anchor a word.
 - Every class, teach one new phrase they can use in a real conversation right away, with when to use it and one exercise.

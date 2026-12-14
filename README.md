@@ -13,7 +13,7 @@ Each session is played as a game whose theme follows what you study that day: re
 
 ## Study journal
 
-Each journal has a profile card for its language: a dragon that grows from egg to adult as your words get stronger, plus your XP level and what is left to the next one.
+Each journal has a profile card for its language: a dragon that grows from egg to armored dragon as your words get stronger, plus your XP level and what is left to the next one.
 All classes live at one permanent link: a replayable chapter per study day and a searchable vocabulary list marked Seen, Practicing or Mastered, filtered by theme and day, with links to the songs from each album. Each song shows its study focus, grammar pattern and vocabulary, each album says what it trains, and **Study this song** opens a class built from that song. New words must be typed or built at least 3 times, writing answers grow step by step, and feedback starts with what you got right. A correct word outside your list is added to your vocabulary, never counted as a mistake. Classes are short (3 new words, a few floors, a 3-sentence story), feedback says what was right and then what to fix using only words you have studied, and right answers play a chime you can mute.
 
 The journal also has **My words** (add or paste words from anywhere, 3 new ones a day when you open it, tap a word to do the challenge that moves it up a level) and **Progress** (Seen, Practicing and Mastered counts, today, and daily reports).

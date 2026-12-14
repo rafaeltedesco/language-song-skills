@@ -9,9 +9,11 @@ Study a language with spaced repetition, then get lyrics and a style prompt for 
 | `language-lesson-with-song` | The same method for any language |
 
 ## Study game
-Each session is played as a game whose theme follows what you study that day: recall, new words, grammar floors, translation, writing with in-game corrections and a free story. Finishing it unlocks a song studio where you choose the style and a male, female or duet voice; the song is then created in the chat. Every skill builds the game from the same template (`assets/game_template.html`, `scripts/build_game.py`). The game needs artifacts; without them the class runs in chat. In-game corrections use the Claude usage of whoever is playing.
+Each session is played as a game whose theme follows what you study that day: recall, new words, grammar floors, translation, writing with in-game corrections and a free story. A new song is earned through goals; the song studio then lets you choose the style and a male, female or duet voice, and the song is created in the chat. Every skill builds the game from the same template (`assets/game_template.html`, `scripts/build_game.py`). The game needs artifacts; without them the class runs in chat. In-game corrections use the Claude usage of whoever is playing.
 
 ## Study journal
+
+**Song goals** keep songs from piling up unlearned: a Goals board shows what is left to unlock the next one. Floors earn medals and golden coins, and you beat a boss battle, raise the Grammar lab score, say things in your own words and know your latest song from memory. The first song is easy and the goals grow with your level.
 
 **Quick recall** is a short round you can play any time: random words you have not mastered, with a new one explained now and then. It unlocks gear for your dragon and short boosts.
 

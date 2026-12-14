@@ -67,6 +67,14 @@ Look for `language-song-profile.md` (in memory, or in the project or conversatio
 
 Save the answers as the profile, show a short summary and let the learner correct it. Update it whenever they say what they liked or disliked in a generated song (for the album it belongs to). Ask only for what the lessons need, and skip anything the learner prefers not to share. Without persistent memory, give the profile as a block to keep and paste into the next session.
 
+## Journal: my words, progress, daily three
+The journal has **My words** (Seen / Practicing / Mastered, theme and day filters, add or paste words, 3 new items a day, tap a word to practise it) and **Progress** (counts by level, today, daily reports). Keep it fed through `library.json`:
+- `words`: every tracked item not only in a chapter, as `[term, native, meaning, level 1-5, theme, days_used_correctly, last_date]`. Levels come from the state file; never invent them.
+- `queue`: items waiting to be introduced, most useful first (the learner's list, homework, requests), as `[term, native, meaning, example, example_meaning, theme]`. Examples use mostly known words. Keep at least 9; the page adds 3 a day when opened, and asks Claude when the queue runs out.
+- `reports`: one per study day, `{"date", "newWords", "grammar", "answers", "first", "totals", "next"}`, real counts only, appended when the day is reported.
+- `asOf`: the date of this update (YYYY-MM-DD).
+The db capability also needs rules `{"path": "words", "read": "owner", "write": "owner"}` and `{"path": "practice", "read": "owner", "write": "owner"}`. Before changing levels, read both collections: add words the learner added (`source: "you"` or `"daily"`) to the state file, merge practice level changes, then publish the new `library.js`. In-page levels move at most one step per word per day, and mastering needs a clean answer after 2 days without use and correct use on 3 days.
+
 ## Progress state (read first, write after)
 - Keep a state file, `language-progress.md` (in memory if available, otherwise given to the learner to keep). Read it before the first exercise.
 - Mastery levels: L1 just learned, L2 recognizes, L3 produces with a hint, L4 uses it in own sentences in 2+ contexts, L5 automatic. A word moves up only with correct recall on later days; a miss moves it down.

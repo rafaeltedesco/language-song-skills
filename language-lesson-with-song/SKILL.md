@@ -71,6 +71,14 @@ Ask a few light questions, one at a time, and skip what is already known:
 
 Say that every answer is optional. Keep learning about them over time, and never assume an interest.
 
+## Journal: my words, progress, daily three
+The journal has **My words** (Seen / Practicing / Mastered, theme and day filters, add or paste words, 3 new items a day, tap a word to practise it) and **Progress** (counts by level, today, daily reports). Keep it fed through `library.json`:
+- `words`: every tracked item not only in a chapter, as `[term, native, meaning, level 1-5, theme, days_used_correctly, last_date]`. Levels come from the state file; never invent them.
+- `queue`: items waiting to be introduced, most useful first (the learner's list, homework, requests), as `[term, native, meaning, example, example_meaning, theme]`. Examples use mostly known words. Keep at least 9; the page adds 3 a day when opened, and asks Claude when the queue runs out.
+- `reports`: one per study day, `{"date", "newWords", "grammar", "answers", "first", "totals", "next"}`, real counts only, appended when the day is reported.
+- `asOf`: the date of this update (YYYY-MM-DD).
+The db capability also needs rules `{"path": "words", "read": "owner", "write": "owner"}` and `{"path": "practice", "read": "owner", "write": "owner"}`. Before changing levels, read both collections: add words the learner added (`source: "you"` or `"daily"`) to the state file, merge practice level changes, then publish the new `library.js`. In-page levels move at most one step per word per day, and mastering needs a clean answer after 2 days without use and correct use on 3 days.
+
 ## Progress state
 - Keep a progress record: profile, interests, words with mastery levels, grammar patterns, recurring mistakes, themes and a daily log. Use memory if available; otherwise give the learner a progress file at the end and ask them to attach it next time.
 - Read it before the first exercise and update it after the session.

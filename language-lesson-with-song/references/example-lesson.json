@@ -1,0 +1,126 @@
+{
+ "id": "example-cafe",
+ "language": "Spanish",
+ "explainIn": "English",
+ "speech": "es-ES",
+ "script": "Spanish",
+ "teacher": "your teacher",
+ "title": "Café Tower",
+ "subtitle": "ordering your first drink",
+ "learner": "Adult beginner.",
+ "known": "Quiero + noun; por favor. Words: café, agua.",
+ "goals": [
+  "Order a drink politely"
+ ],
+ "words": [
+  {
+   "id": "cafe",
+   "term": "café",
+   "meaning": "coffee",
+   "pic": "☕",
+   "native": "café",
+   "example": "Quiero café.",
+   "exampleMeaning": "I want coffee."
+  },
+  {
+   "id": "agua",
+   "term": "agua",
+   "meaning": "water",
+   "pic": "💧",
+   "native": "agua",
+   "example": "Quiero agua.",
+   "exampleMeaning": "I want water."
+  }
+ ],
+ "phases": [
+  {
+   "key": "words",
+   "n": "1F",
+   "name": "Counter",
+   "sub": "new words",
+   "learn": [
+    "cafe",
+    "agua"
+   ],
+   "auto": {
+    "words": [
+     "cafe",
+     "agua"
+    ],
+    "types": [
+     "match",
+     "meaning",
+     "listen",
+     "type"
+    ]
+   }
+  },
+  {
+   "key": "scene",
+   "n": "2F",
+   "name": "Order",
+   "sub": "build and write",
+   "rules": [
+    [
+     "Quiero + noun",
+     "I want ..."
+    ]
+   ],
+   "ordered": true,
+   "challenges": [
+    {
+     "type": "tiles",
+     "task": "I want water, please.",
+     "answer": "quiero agua por favor",
+     "tiles": [
+      "quiero",
+      "agua",
+      "por",
+      "favor",
+      "café"
+     ]
+    },
+    {
+     "type": "write",
+     "task": "The waiter greets you. Order a drink politely.",
+     "min": 1
+    }
+   ]
+  },
+  {
+   "key": "story",
+   "n": "Roof",
+   "name": "Story",
+   "sub": "opens the song studio",
+   "challenges": [
+    {
+     "type": "story",
+     "task": "It is a cold morning and you walk into a small café. Write the story.",
+     "min": 3
+    }
+   ]
+  }
+ ],
+ "song": {
+  "theme": "At the café",
+  "voice": "male",
+  "styles": [
+   {
+    "id": "pop",
+    "name": "Indie pop",
+    "desc": "light and steady",
+    "prompt": "Indie pop, steady drums, warm guitar, clear vocals"
+   }
+  ]
+ },
+ "theme": {
+  "icon": "☕",
+  "unit": "course",
+  "place": "menu",
+  "climb": false,
+  "you": "🙂",
+  "other": "🤵",
+  "otherLabel": "WAITER",
+  "accent": "#f4b183"
+ }
+}

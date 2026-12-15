@@ -26,7 +26,7 @@ The journal also has **My words** (add or paste words from anywhere, 3 new ones 
 Each song in the journal opens as a lyric sheet: one line is open, the rest are blurred, and every right answer unlocks the next. After the last line you can go through it again from memory.
 
 ## Today, boss and Talk to the song
-The journal opens on a 5-minute daily mix, with a weekly cold test. Song lines get harder as you learn them and can be heard before they are read. **Talk to the song** lets you answer freely while Claude plays the other character (this uses your Claude usage).
+The journal opens on a daily mix of about 20 questions (5 to 10 minutes; a verb typed as taberu or tabemasu both count), with a weekly cold test. Song lines get harder as you learn them and can be heard before they are read. **Talk to the song** lets you answer freely while Claude plays the other character (this uses your Claude usage).
 
 ## Grammar lab
 A journal tab to practise one structure at a time: why it is built that way, examples and short drills. Paste a sentence you saw into **I saw this** and Claude explains it and builds drills from it (this uses the player's Claude usage).

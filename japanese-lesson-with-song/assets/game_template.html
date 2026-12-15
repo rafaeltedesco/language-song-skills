@@ -271,7 +271,7 @@ function LyricSheet({song,onExit}){const H=React.createElement,lines=song.lines,
   finished&&H("section",{className:"card learn",ref:now},H("div",{className:"big"},"🎤"),H("h2",null,memory?"You know it from memory!":"You unlocked the whole song!"),H("p",null,data.weak.length?`${data.weak.length} tricky line${data.weak.length>1?"s":""} (marked in yellow).`:"Every line clean."),data.weak.length>0&&H("button",{type:"button",className:"main wide",onClick:()=>{setRedo([...data.weak].sort((a,b)=>a-b)),setStreak(0)}},"Practise the tricky lines"),H("button",{type:"button",className:"main wide",onClick:()=>start(!0,{m:0})},memory?"From memory again":"Now sing it from memory"),H("button",{type:"button",className:"link",onClick:()=>start(!1,{n:0,m:0,weak:[]})},"Start over")),
   !finished&&!redo&&H("div",{className:"row"},memory&&H("button",{type:"button",className:"link",onClick:()=>start(!1)},"Back to the full lyrics"),count>0&&H("button",{type:"button",className:"link",onClick:()=>start(memory,memory?{m:0}:{n:0,m:0,weak:[]})},"Start over")))}
 /* ---------- today: a 5 minute mix with no choosing, plus the weekly boss ---------- */
-const TD_KEY="journal:today",TD_BOSS="journal:boss",TD_GAP=[1,1,2,3,2,14],TD_WORDS=6,TD_TYPED=3,TD_LINES=3,TD_DRILLS=3,TD_MAX=8,TD_MIN=4,TD_EVERY=7;
+const TD_KEY="journal:today",TD_BOSS="journal:boss",TD_GAP=[1,1,2,3,2,14],TD_WORDS=12,TD_TYPED=6,TD_LINES=4,TD_DRILLS=5,TD_MAX=8,TD_MIN=4,TD_EVERY=7;
 const tdLoad=k=>{const v=cache(k);return v&&(v.date||v.run)?v:null};
 const tdSongId=s=>"song-"+s.url.split("/").pop().slice(0,8);
 const tdCold=(w,today)=>!w.last||daysBetween(w.last,today)>=2;
@@ -291,6 +291,7 @@ function tdPlan(all,remote){
  const picks=first.slice(0,TD_WORDS),later=[];let typed=picks.filter(w=>w.level>=4).length;
  for(const w of due){if(picks.length>=TD_WORDS)break;if(w.level>=4&&typed>=TD_TYPED){later.push(w);continue}w.level>=4&&typed++;picks.push(w)}
  picks.push(...later.slice(0,TD_WORDS-picks.length));
+ if(picks.length<TD_WORDS){const have=new Set(picks.map(w=>w.key));picks.push(...shuffle(pool.filter(w=>!have.has(w.key))).sort((a,b)=>a.level-b.level||(a.last||"").localeCompare(b.last||"")).slice(0,TD_WORDS-picks.length))}
  const words=shuffle(picks).map(w=>({t:"word",k:w.key,level:w.level}));
  const weak=[];SONGS.filter(s=>s.lines&&s.lines.length).forEach(s=>tdLyric(tdSongId(s),remote).weak.forEach(i=>s.lines[i]&&weak.push({t:"line",url:s.url,i})));
  const lines=shuffle(weak).slice(0,TD_LINES),queue=[];
@@ -298,11 +299,21 @@ function tdPlan(all,remote){
  const g=shuffle(tdRules(all)).sort((a,b)=>(a.last||"").localeCompare(b.last||"")||(a.best??-1)-(b.best??-1))[0];
  g&&shuffle(g.drills.map((d,i)=>i)).slice(0,TD_DRILLS).forEach(d=>queue.push({t:"gram",id:g.id,d}));
  return queue}
+/* a verb typed in its dictionary form (taberu) or its polite form (tabemasu) is the same word */
+function tdForms(t,meaning){const s=String(t||"").toLowerCase().trim(),m=/^(.*?)([a-z]+)$/.exec(s);if(!m)return[];const pre=m[1],w=m[2],o=[];
+ if(w.length>5&&/masu$/.test(w)){const b=w.slice(0,-4);
+  if(w==="shimasu")o.push("suru");else if(w==="kimasu")o.push("kuru");
+  else if(/e$/.test(b))o.push(b+"ru");
+  else if(/i$/.test(b)){o.push(b+"ru");const g={shi:"su",chi:"tsu",ki:"ku",gi:"gu",ni:"nu",bi:"bu",mi:"mu",ri:"ru"},k=Object.keys(g).find(k=>b.endsWith(k));k?o.push(b.slice(0,-k.length)+g[k]):o.push(b.slice(0,-1)+"u")}}
+ else if(/^to /.test(String(meaning||"").toLowerCase())){
+  const g=[["tsu","chimasu"],["su","shimasu"],["ku","kimasu"],["gu","gimasu"],["nu","nimasu"],["bu","bimasu"],["mu","mimasu"],["ru","rimasu"]],k=g.find(x=>w.endsWith(x[0]));
+  if(w==="suru")o.push("shimasu");else if(w==="kuru")o.push("kimasu");else{if(/[ei]ru$/.test(w))o.push(w.slice(0,-2)+"masu");if(k&&!/eru$/.test(w))o.push(w.slice(0,-k[0].length)+k[1]);if(/u$/.test(w)&&!k)o.push(w.slice(0,-1)+"imasu")}}
+ return[...new Set(o)].map(x=>pre+x)}
 /* the question for one word: harder as the level rises */
 function tdQuestion(w,pool,typed){
  const others=shuffle(pool.filter(x=>x.key!==w.key&&x.meaning&&norm(x.meaning)!==norm(w.meaning)));
  const options=(right,f)=>{const seen=new Set([norm(right)]),o=[right];for(const x of others){const v=f(x);if(o.length>3)break;v&&!seen.has(norm(v))&&(seen.add(norm(v)),o.push(v))}return shuffle(o)};
- const accept=[w.term,w.native].filter(Boolean),also=pool.filter(x=>x.key!==w.key&&norm(x.meaning)===norm(w.meaning)).flatMap(x=>[x.term,x.native]).filter(Boolean);
+ const accept=[w.term,w.native,...tdForms(w.term,w.meaning)].filter(Boolean),also=pool.filter(x=>x.key!==w.key&&norm(x.meaning)===norm(w.meaning)).flatMap(x=>[x.term,x.native]).filter(Boolean);
  if(w.level<=1&&!typed)return{type:"choice",task:`What does “${w.term}” mean?`,options:options(w.meaning,x=>x.meaning),answer:w.meaning};
  const hint=w.level===2&&!typed?` (starts with “${w.term.slice(0,1)}”)`:"";
  return{type:"type",task:`Type the word for “${w.meaning}”${hint}`,accept,also,answer:w.term}}
@@ -799,7 +810,7 @@ const words=tdStudied(hub.all).filter(tdTestable).sort((a,b)=>(a.last||"").local
 const trialRun=(name,items,boss)=>setView({name,items,boss,key:Date.now()});
 const trialWon=name=>breakSeal(id,sealsOf(id).trial&&sealsOf(id).trial!==name?"trial2":"trial",name);
 const sing=()=>setView({name:"heart",key:Date.now(),items:g.lines.filter(l=>!heldOf(g.song).has(norm(l[0]))).slice(0,Math.max(1,g.lineNeed-g.held)).map(l=>lineItem(g.song,l))});
-const boss=()=>trialRun("Boss battle",shuffle(words.slice(0,12)).map(w=>({task:w.meaning,accept:[w.term,w.native,...Object.values(hub.all).filter(x=>norm(x.meaning)===norm(w.meaning)).flatMap(x=>[x.term,x.native])].filter(Boolean),answer:w.term})),!0);
+const boss=()=>trialRun("Boss battle",shuffle(words.slice(0,12)).map(w=>({task:w.meaning,accept:[w.term,w.native,...tdForms(w.term,w.meaning),...Object.values(hub.all).filter(x=>norm(x.meaning)===norm(w.meaning)).flatMap(x=>[x.term,x.native])].filter(Boolean),answer:w.term})),!0);
 const echo=()=>trialRun("Echo cave",shuffle(songs.flatMap(s=>songLines(s).map(l=>[s,l]))).slice(0,6).map(([s,l])=>lineItem(s,l,!0)));
 const scroll=()=>{const s=shuffle(older)[0];trialRun("Old scroll",shuffle(songLines(s)).slice(0,6).map(l=>lineItem(s,l)))};
 const win=(title,detail)=>H("div",{className:"card learn"},H("div",{className:"big"},"🏆"),H("h2",null,title),H("p",null,detail),H("button",{type:"button",className:"main wide",onClick:back},"Back to the goals"));

@@ -371,7 +371,7 @@ function TdSummary({results,onMore}){
  return h("div",{className:"card td-done"},h("h2",null,"Done for today"),h("p",null,right.length," of ",first.length," right on the first try."),
   right.length>0&&h("div",null,h("b",null,"✅ Right"),h("ul",null,right.map((r,i)=>h("li",{key:i},r.label)))),
   missed.length>0&&h("div",null,h("b",null,"✏️ Missed"),h("ul",null,missed.map((r,i)=>{const again=results.find(x=>x.retry&&x.id===r.id);return h("li",{key:i},r.label,": ",r.said?h(React.Fragment,null,h("s",null,r.said)," → "):null,h("b",null,r.answer),again&&h("small",{className:"muted"},again.ok?" · right the second time":" · still to practise"))}))),
-  onMore?h("button",{type:"button",className:"main wide",onClick:onMore},"▶ Keep practising: another round"):null,h("p",{className:"muted"},"Come back tomorrow for a new mix."))}
+  onMore?h(React.Fragment,null,h("button",{type:"button",className:"main wide",onClick:()=>onMore(0)},"▶ Another round · about 20 questions"),h("button",{type:"button",className:"main wide",onClick:()=>onMore(100)},"▶ Long round · up to 100"),h("button",{type:"button",className:"main wide",onClick:()=>onMore(300)},"▶ Full challenge · up to 300")):null,h("p",{className:"muted"},"Come back tomorrow for a new mix."))}
 function TdBoss({hub,boss,save,busy}){
  const h=React.createElement,today=todayISO(),[,setTick]=useState(0),[note,setNote]=useState("");
  const run=boss&&boss.run&&boss.run.date===today?boss.run:null;
@@ -437,7 +437,7 @@ function TodayView(hub){
  function start(size){const queue=size>25?tdPlanBig(all.current,remote,size):tdPlan(all.current,remote);keep({date:today,queue,pos:0,results:[],done:!1});setView(0);window.scrollTo(0,0)}
  const next=()=>{setView(ref.current.pos);window.scrollTo(0,0)};
  /* another round after the mix is done: new words are added to the same session, so today’s results stay together */
- function more(){const s=ref.current,add=tdPlan(all.current,remote);if(!add.length)return;keep({...s,queue:[...s.queue,...add],pos:s.queue.length,done:!1});setView(s.queue.length);window.scrollTo(0,0)}
+ function more(size){const s=ref.current,add=size>25?tdPlanBig(all.current,remote,size):tdPlan(all.current,remote);if(!add.length)return;keep({...s,queue:[...s.queue,...add],pos:s.queue.length,done:!1});setView(s.queue.length);window.scrollTo(0,0)}
  let body;
  if(!sess||(!sess.queue.length&&!sess.done)){
   const plan=tdPlan(hub.all,remote),n=t=>plan.filter(x=>x.t===t).length;

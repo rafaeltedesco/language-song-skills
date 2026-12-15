@@ -309,6 +309,17 @@ function tdForms(t,meaning){const s=String(t||"").toLowerCase().trim(),m=/^(.*?)
   const g=[["tsu","chimasu"],["su","shimasu"],["ku","kimasu"],["gu","gimasu"],["nu","nimasu"],["bu","bimasu"],["mu","mimasu"],["ru","rimasu"]],k=g.find(x=>w.endsWith(x[0]));
   if(w==="suru")o.push("shimasu");else if(w==="kuru")o.push("kimasu");else{if(/[ei]ru$/.test(w))o.push(w.slice(0,-2)+"masu");if(k&&!/eru$/.test(w))o.push(w.slice(0,-k[0].length)+k[1]);if(/u$/.test(w)&&!k)o.push(w.slice(0,-1)+"imasu")}}
  return[...new Set(o)].map(x=>pre+x)}
+/* a long session: every due or weak word once (levels move), then practice rounds of the same words, tricky lines and several grammar structures */
+function tdPlanBig(all,remote,size){
+ const today=todayISO(),boss=tdLoad(TD_BOSS),held=tdBossKeys(boss,today),pool=tdStudied(all).filter(w=>tdTestable(w)&&w.last!==today&&!held.has(w.key));
+ const due=shuffle(pool).map(w=>({w,score:w.last?daysBetween(w.last,today)/TD_GAP[w.level]:1.5})).sort((a,b)=>b.score-a.score).map(x=>x.w);
+ const picks=due.slice(0,Math.ceil(size*0.4)),words=shuffle(picks).map(w=>({t:"word",k:w.key,level:w.level}));
+ const weak=[];SONGS.filter(s=>s.lines&&s.lines.length).forEach(s=>tdLyric(tdSongId(s),remote).weak.forEach(i=>s.lines[i]&&weak.push({t:"line",url:s.url,i})));
+ const lines=shuffle(weak).slice(0,Math.round(size*0.08)),queue=[];
+ while(words.length||lines.length){queue.push(...words.splice(0,2),...lines.splice(0,1))}
+ shuffle(tdRules(all)).sort((a,b)=>(a.last||"").localeCompare(b.last||"")||(a.best??-1)-(b.best??-1)).slice(0,Math.max(1,Math.round(size/60))).forEach(g=>shuffle(g.drills.map((d,i)=>i)).slice(0,8).forEach(d=>queue.push({t:"gram",id:g.id,d})));
+ for(let r=0;picks.length&&queue.length<size&&r<6;r++)shuffle(picks).forEach(w=>{queue.length<size&&queue.push({t:"word",k:w.key,level:w.level,retry:!0,mode:r%2?"type":"choice"})});
+ return queue}
 /* the question for one word: harder as the level rises */
 function tdQuestion(w,pool,typed){
  const others=shuffle(pool.filter(x=>x.key!==w.key&&x.meaning&&norm(x.meaning)!==norm(w.meaning)));
@@ -336,7 +347,7 @@ function TdAsk({q,fb,answer}){
  return h(React.Fragment,null,h("p",{className:"en"},q.task),h(q.type==="choice"?Choice:q.type==="tiles"?Tiles:Typed,{q,fb,answer:take}),
   other&&!fb&&h("p",{className:"muted",role:"status"},`“${other}” fits that meaning too. This one is a different word.`))}
 function TdWord({item,all,onAnswer,onNext}){
- const h=React.createElement,[q]=useState(()=>tdQuestion({...all[item.k],level:item.level},tdStudied(all),!1)),[w]=useState(()=>all[item.k]),[fb,setFb]=useState(null);
+ const h=React.createElement,[q]=useState(()=>tdQuestion({...all[item.k],level:item.mode==="choice"?1:item.level},tdStudied(all),item.mode==="type")),[w]=useState(()=>all[item.k]),[fb,setFb]=useState(null);
  const answer=(ok,said)=>{if(fb)return;ok&&chime();setFb({ok,said,note:onAnswer(ok,said,q.answer,q.type)})};
  return h("div",{className:"card learn"},item.retry&&h("p",{className:"muted"},"Once more"),h(TdAsk,{q,fb,answer}),
   fb&&h("div",{className:"fb "+(fb.ok?"good":"bad"),role:"status"},
@@ -415,12 +426,12 @@ function TodayView(hub){
   const s=ref.current,item=s.queue[s.pos],queue=[...s.queue],results=[...s.results],pos=s.pos+1;
   if(result){results.push({...result,retry:!!item.retry});if(!result.ok&&!item.retry&&item.t!=="skip"){const{missed,...again}=item;queue.push({...again,retry:!0})}}
   const done=pos>=queue.length;
-  if(result&&item.t==="gram"&&!item.retry&&!queue.slice(pos).some(x=>x.t==="gram"&&!x.retry)){
-   const mine=results.filter(r=>r.id.startsWith("gram:")&&!r.retry),score=Math.round(100*mine.filter(r=>r.ok).length/mine.length),prev=cache("journal:grammar")[item.id]||{id:item.id},rec={...prev,best:Math.max(Math.min(score,90),prev.best||0),last:today};
+  if(result&&item.t==="gram"&&!item.retry&&!queue.slice(pos).some(x=>x.t==="gram"&&x.id===item.id&&!x.retry)){
+   const mine=results.filter(r=>r.id.startsWith("gram:"+item.id+":")&&!r.retry),score=Math.round(100*mine.filter(r=>r.ok).length/mine.length),prev=cache("journal:grammar")[item.id]||{id:item.id},rec={...prev,best:Math.max(Math.min(score,90),prev.best||0),last:today};
    cache("journal:grammar",{...cache("journal:grammar"),[item.id]:rec});put("grammar",item.id,rec)}
   keep({...s,queue,results,pos,done});
   if(done){const first=results.filter(r=>!r.retry);put("runs","today-"+today,{ts:Date.now(),lesson:"today",floor:"today",date:today,results,questions:first.length,firstTry:first.filter(r=>r.ok).length})}}
- function start(){const queue=tdPlan(all.current,remote);keep({date:today,queue,pos:0,results:[],done:!1});setView(0);window.scrollTo(0,0)}
+ function start(size){const queue=size>25?tdPlanBig(all.current,remote,size):tdPlan(all.current,remote);keep({date:today,queue,pos:0,results:[],done:!1});setView(0);window.scrollTo(0,0)}
  const next=()=>{setView(ref.current.pos);window.scrollTo(0,0)};
  /* another round after the mix is done: new words are added to the same session, so today’s results stay together */
  function more(){const s=ref.current,add=tdPlan(all.current,remote);if(!add.length)return;keep({...s,queue:[...s.queue,...add],pos:s.queue.length,done:!1});setView(s.queue.length);window.scrollTo(0,0)}
@@ -429,7 +440,7 @@ function TodayView(hub){
   const plan=tdPlan(hub.all,remote),n=t=>plan.filter(x=>x.t===t).length;
   body=h("div",{className:"card learn"},h("h2",null,"Today"),
    plan.length?h(React.Fragment,null,h("p",{className:"muted"},[n("word")&&`${n("word")} words`,n("line")&&`${n("line")} tricky lines`,n("gram")&&"1 grammar structure"].filter(Boolean).join(" · ")),
-     h("button",{type:"button",className:"main wide",onClick:start},"▶ Start"))
+     h("button",{type:"button",className:"main wide",onClick:()=>start(0)},"▶ Quick mix · about 20 questions"),h("button",{type:"button",className:"main wide",onClick:()=>start(100)},"▶ Long · up to 100 questions"),h("button",{type:"button",className:"main wide",onClick:()=>start(300)},"▶ Full challenge · up to 300 questions"),h("p",{className:"muted"},"Words that are due count for your levels once. The rest of a long session is practice rounds, so you can stop any time."))
     :h("p",{className:"muted"},"Nothing is due today. Add words or play a lesson, then come back."))}
  else if(view>=sess.queue.length)body=h(TdSummary,{results:sess.results,onMore:tdPlan(hub.all,remote).length?more:null});
  else{

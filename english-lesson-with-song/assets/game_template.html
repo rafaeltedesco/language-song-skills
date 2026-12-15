@@ -456,6 +456,7 @@ function TodayView(hub){
      /* only the first answer of the day moves the level */
      if(!item.retry){const r=tdApply(w,ok,today,how);note=r.note;hub.save([r.rec]);put("practice",String(Date.now()),r.log)}
      commit({id:"word:"+item.k,ok,label:w.term+" = "+w.meaning,said,answer});return note}})}
+  else if(item.t==="game"&&!GAMES[item.g]){step=h(GmSkip,{key:view,onSkip:()=>{commit(null);next()}})}
   else if(item.t==="game"){step=h(GameQ,{key:view,gen:GAMES[item.g],all:hub.all,label:"Game · "+GAME_INFO[item.g][1],onSkip:()=>{commit(null);next()},onDone:(ok,q)=>{gmCount(item.g,ok?1:0,1);commit({id:"game:"+item.g,ok,label:GAME_INFO[item.g][1]+": "+String(q.task).slice(0,70),answer:q.answer});next()}})}
   else if(item.t==="line"){
    const song=SONGS.find(s=>s.url===item.url);
@@ -930,6 +931,7 @@ const GM_KEY="journal:games";
 function gmStats(){const c=cache(GM_KEY);return c&&typeof c==="object"?c:{}}
 function gmCount(kind,score,total){const all=gmStats(),o=all[kind]||{plays:0,best:0},n={plays:o.plays+1,best:Math.max(o.best||0,score||0),last:score||0,total:total||0,date:todayISO()};cache(GM_KEY,{...all,[kind]:n});put("runs","games-"+kind,{ts:Date.now(),lesson:"games",floor:"games",kind,...n});return n}
 async function gmSync(){try{const db=await cap("db");if(!db)return;const snap=await db.collection("runs").get(),all=gmStats();snap.docs.forEach(d=>{const r=d.data();if(r&&r.floor==="games"&&r.kind&&(r.plays||0)>((all[r.kind]||{}).plays||0))all[r.kind]={plays:r.plays,best:r.best||0,last:r.last||0,total:r.total||0,date:r.date||""}});cache(GM_KEY,all)}catch{}}
+function GmSkip({onSkip}){useEffect(()=>{onSkip()},[]);return null}
 function GameQ({gen,all,label,onDone,onSkip,onBack}){
  const h=React.createElement,[q]=useState(()=>{try{return gen(all)}catch{return null}}),[fb,setFb]=useState(null);
  useEffect(()=>{!q&&onSkip&&onSkip()},[]);

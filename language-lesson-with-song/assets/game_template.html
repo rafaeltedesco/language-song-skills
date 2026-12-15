@@ -756,6 +756,7 @@ need=Math.min(t.floors,c.phases.length),good=floors.filter(f=>f.medal>0&&f.pct>=
 song=latestSong(),lines=song?songLines(song):[],got=song?heldOf(song):new Set,held=lines.filter(l=>got.has(norm(l[0]))).length,lineNeed=Math.ceil(lines.length*t.share),songOk=!!seals.song||held>=lineNeed,
 since=Date.parse(c.date+"T00:00:00"),older=olderSongs(),oldNeed=Math.min(t.old,older.reduce((a,s)=>a+songLines(s).length,0)),oldGot=older.reduce((a,s)=>a+songLines(s).filter(l=>{const x=lineAt(s,l[0]);return x.level===3&&x.t>=since}).length,0),
 trials=["trial","trial2"].filter(k=>seals[k]).length,bal=coins(),paid=!!seals.paid;
+const dayOf=x=>{const d=new Date(x);return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)},led=Object.values(cache("journal:ledger")),claimed=led.filter(r=>r.k==="streak").map(r=>dayOf(r.t)).sort().pop()||"",doneDays=new Set(led.filter(r=>{const q=CHAPTERS.find(x=>x.id===r.l);return r.w&&q&&q.phases.length&&r.f===q.phases[q.phases.length-1].key}).map(r=>dayOf(r.t)).filter(d=>d>claimed)),back1=d=>new Date(Date.parse(d+"T12:00:00Z")-864e5).toISOString().slice(0,10);let streak=0,cur=todayISO();doneDays.has(cur)||(cur=back1(cur));while(doneDays.has(cur)){streak++;cur=back1(cur)}
 const goals=[{key:"floors",ok:good>=need,value:good,max:need,name:`Clear ${need} floors`+(t.pct?` with ${t.pct}% or more`:"")},
 t.boss&&{key:"boss",ok:!!seals.boss,value:seals.boss?1:0,max:1,name:"Win the boss battle"},
 t.lab&&{key:"lab",ok:lab>=t.lab,value:lab,max:t.lab,name:`Grammar lab at ${t.lab}%`},
@@ -764,7 +765,7 @@ t.share&&{key:"song",ok:songOk,value:songOk?lineNeed:held,max:lineNeed,name:t.sh
 oldNeed&&{key:"old",ok:oldGot>=oldNeed,value:oldGot,max:oldNeed,name:`Study older songs: ${oldNeed} lines from memory`},
 t.trials&&{key:"trials",ok:trials>=t.trials,value:trials,max:t.trials,name:`Win ${t.trials} trial${t.trials>1?"s":""}`},
 {key:"coins",ok:paid||bal>=t.cost,value:paid?t.cost:bal,max:t.cost,name:`Collect ${t.cost} golden coins`}].filter(Boolean);
-return{oldGot,oldNeed,tier:t,floors,goals,song,lines,held,lineNeed,songOk,trials,bal,lab,paid,ready:goals.every(g=>g.ok),done:goals.filter(g=>g.ok).length}}
+return{streak,oldGot,oldNeed,tier:t,floors,goals,song,lines,held,lineNeed,songOk,trials,bal,lab,paid,ready:goals.every(g=>g.ok),done:goals.filter(g=>g.ok).length}}
 const lineItem=(s,[jp,en],listen)=>({jp,song:s,heard:!!listen,task:listen?"Type the line you hear.":en,say:listen?lineKana(jp,s.kana||{})||jp:"",accept:[jp,lineKana(jp,s.kana||{})].filter(Boolean),answer:jp,after:listen?en:""});
 function Lightning({words,pool,onWin,onExit}){const[left,setLeft]=useState(()=>60+(worn("hat")?15:0)),[i,setI]=useState(0),w=words[i],opts=React.useMemo(()=>w?shuffle([w.term,...shuffle(pool.filter(x=>x.term!==w.term&&norm(x.meaning)!==norm(w.meaning))).slice(0,3).map(x=>x.term)]):[],[i]),won=i>=words.length;
 useEffect(()=>{if(won){onWin();return}if(left<=0)return;const t=setTimeout(()=>setLeft(left-1),1e3);return()=>clearTimeout(t)},[left,won]);
@@ -826,6 +827,7 @@ meter("Goals done",g.done,g.goals.length),
 H("p",{className:"muted"},wearing.length?"🎒 "+wearing.map(x=>x.name+": "+x.perk).join(" · "):"🎒 Wear gear from your profile card to get help here."),
 !open&&next&&H("p",{role:"status"},"👉 Next step: ",H("b",null,next.name)),
 H("ul",null,g.goals.map(x=>H("li",{key:x.key},H("span",{"aria-hidden":"true"},open||x.ok?"✅":"🔒"),H("span",{className:"name"},H("b",null,x.name),H("small",{className:"muted"},open?"Done":details[x.key](x)),!open&&x.max>1&&meter(x.name,x.value,x.max)),!open&&!x.ok&&actions[x.key]))),
+!open&&H("p",{className:"muted"},"🔥 Streak: ",Math.min(g.streak,5)," of 5 days. Finish the story floor on 5 days in a row to unlock a song without the other goals."),!open&&g.streak>=5&&H("button",{type:"button",className:"main wide",onClick:()=>{breakSeal(id,"streak","5-day streak",0);breakSeal(id,"paid","5-day streak",0)}},"🔥 Unlock the song with your 5-day streak"),
 !open&&g.ready&&H("button",{type:"button",className:"main wide",onClick:()=>breakSeal(id,"paid",g.tier.name,g.tier.cost)},"🔓 Unlock the song for ",g.tier.cost," 🪙"),
 open&&onStudio&&H("button",{type:"button",className:"main wide",onClick:onStudio},"🎙️ Open the song studio"),
 open&&!onStudio&&H("p",null,"🎙️ Unlocked. Open the lesson to choose your style and voice."),

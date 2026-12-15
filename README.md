@@ -13,7 +13,7 @@ Each session is played as a game whose theme follows what you study that day: re
 
 ## Study journal
 
-**Song goals** keep songs from piling up unlearned: a Goals board shows what is left to unlock the next one. Floors earn medals and golden coins, and you beat a boss battle, raise the Grammar lab score, say things in your own words and know your latest song from memory. My songs shows how well you know every song, and bringing older ones back is one of the goals. The first song is easy and the goals grow with your level.
+**Song goals** keep songs from piling up unlearned: a Goals board shows what is left to unlock the next one. Floors earn medals and golden coins, and you beat a boss battle, raise the Grammar lab score, say things in your own words and know your latest song from memory. My songs shows how well you know every song, and bringing older ones back is one of the goals. The first song is easy and the goals grow with your level. A second way in is a **5-day streak**: finish the day's story floor 5 days in a row and the song unlocks without the other goals (the count restarts after you claim it).
 
 **Quick recall** is a short round you can play any time: random words you have not mastered, with a new one explained now and then. It unlocks gear for your dragon and short boosts; each worn item gives a small perk.
 

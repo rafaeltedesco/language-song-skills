@@ -670,12 +670,13 @@ GEAR=[
 {id:"crown",perk:"+1 golden coin on every goal win",slot:"head",name:"Memory crown",goal:50,stat:"typed",how:"Type 50 words from memory",art:'<g fill="#ffd54a" stroke="#1d3b33" stroke-width="2" stroke-linejoin="round"><path d="M-18 0l-2-19 11 9 9-15 9 15 11-9-2 19Z"/><circle cx="0" cy="-6" r="3" fill="#d93a2b"/></g>'}],
 /* where gear sits on each stage: head [x,y,width], neck [x,y,width] */
 FIT={egg:{head:[50,15,32],neck:[50,68,62]},baby:{head:[50,13,38],neck:[50,53,36]},young:{head:[71,15,28],neck:[61,40,22]},adult:{head:[67,15,28],neck:[60,41,22]},armored:{head:[67,13,28],neck:[60,41,22]}};
-const rwBlank=()=>({ts:0,rounds:0,cold:0,typed:0,met:0,ups:0,days:[],boostDay:"",until:0,xp2:0,hint:0,on:{}}),rwLoad=()=>({...rwBlank(),...cache(RW_KEY)});
-function rwSave(r){const next={...r,ts:Date.now()};cache(RW_KEY,next);put("runs","rewards",{...next,lesson:"rewards",floor:"rewards"});window.dispatchEvent(new Event("journal-rewards"));return next}
+const rwBlank=()=>({ts:0,owned:[],rounds:0,cold:0,typed:0,met:0,ups:0,days:[],boostDay:"",until:0,xp2:0,hint:0,on:{}}),rwLoad=()=>({...rwBlank(),...cache(RW_KEY)});
+function rwKeep(r){const on=Object.values(r.on||{}).filter(Boolean);return[...new Set([...(r.owned||[]),...on,...GEAR.filter(g=>rwStat({days:[],...r},g)>=g.goal).map(g=>g.id)])]}
+function rwSave(r){const next={...r,ts:Date.now()};next.owned=rwKeep(next);cache(RW_KEY,next);put("runs","rewards",{...next,lesson:"rewards",floor:"rewards"});window.dispatchEvent(new Event("journal-rewards"));return next}
 /* another device may be further ahead */
-function rwMerge(remote){if(remote&&(remote.ts||0)>(rwLoad().ts||0)){const{lesson,floor,...r}=remote;cache(RW_KEY,r);window.dispatchEvent(new Event("journal-rewards"))}}
+function rwMerge(remote){if(!remote)return;const{lesson,floor,...b}=remote,a=rwLoad(),top=(b.ts||0)>(a.ts||0)?{...a,...b}:{...b,...a};["rounds","cold","typed","met","ups"].forEach(k=>{top[k]=Math.max(Number(a[k])||0,Number(b[k])||0)});top.days=[...new Set([...(a.days||[]),...(b.days||[])])].sort();top.owned=rwKeep({...a,...b,...top,owned:[...(a.owned||[]),...(b.owned||[])]});top.on={...(top.on||{})};if(JSON.stringify(top)!==JSON.stringify(a)){cache(RW_KEY,top);window.dispatchEvent(new Event("journal-rewards"))}}
 function useRewards(){const[r,setR]=useState(rwLoad);useEffect(()=>{const f=()=>setR(rwLoad());window.addEventListener("journal-rewards",f);return()=>window.removeEventListener("journal-rewards",f)},[]);return r}
-const rwStat=(r,g)=>g.stat==="days"?r.days.length:r[g.stat]||0,rwOwns=(r,g)=>rwStat(r,g)>=g.goal,rwBoosted=r=>r.until>Date.now(),worn=id=>Object.values(rwLoad().on||{}).includes(id);
+const rwStat=(r,g)=>g.stat==="days"?r.days.length:r[g.stat]||0,rwOwns=(r,g)=>rwStat(r,g)>=g.goal||(r.owned||[]).includes(g.id)||Object.values(r.on||{}).includes(g.id),rwBoosted=r=>r.until>Date.now(),worn=id=>Object.values(rwLoad().on||{}).includes(id);
 function gearSvg(key,on){const fit=FIT[key];return GEAR.filter(g=>on[g.slot]===g.id).map(g=>{const[x,y,w]=g.slot==="side"?[88,80,40]:fit[g.slot];return`<g transform="translate(${x} ${y}) scale(${w/40})">${g.art}</g>`}).join("")}
 function Gear(){const r=useRewards(),[,setNow]=useState(0),boosted=rwBoosted(r);
 useEffect(()=>{if(!boosted)return;const t=setInterval(()=>setNow(n=>n+1),15e3);return()=>clearInterval(t)},[boosted]);

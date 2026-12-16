@@ -406,6 +406,66 @@ function TdBoss({hub,boss,save,busy}){
   :h("p",{className:"muted"},"A cold test of up to ",TD_MAX," words, typed from meaning, no hints, in one go. Once every ",TD_EVERY," days."),
   locked?h("p",{className:"muted"},locked):h("button",{type:"button",className:"main wide",disabled:busy,onClick:start},"Face the boss"),
   busy&&!locked&&h("p",{className:"muted"},"Finish today’s session first."))}
+/* ---------- phrases first: new words arrive inside a sentence, with grammar gaps, and misses come back in new shapes ---------- */
+const PH_PART=["wa","ga","o","ni","de","no","to"];
+function phBank(all){return(LIB.bank||[]).map(b=>({key:wordKey(b[0]),term:b[0],native:b[1],meaning:b[2],pic:b[3],why:b[4],example:b[5],exampleMeaning:b[6],theme:b[7],more:b[8]||"",moreMeaning:b[9]||""})).filter(w=>!all[w.key])}
+function phSentences(all){const out=gmSentences(all),seen=new Set(out.map(x=>x.s));(LIB.bank||[]).forEach(b=>{all[wordKey(b[0])]&&[[b[5],b[6]],[b[8],b[9]]].forEach(([x,m])=>{x&&!seen.has(x)&&(seen.add(x),out.push({s:x,m}))})});return out.filter(x=>gmTokens(x.s).length<=12)}
+function phTiles(s,m,lead){const t=gmTokens(s),extra=L.language==="Japanese"?shuffle(PH_PART.filter(p=>!t.includes(p))).slice(0,t.length>6?1:2):[];return{type:"tiles",task:`${lead||"Say it in Japanese"}: “${m}”`,tiles:shuffle([...t,...extra]),accept:[t.join(" ")],answer:t.join(" ")}}
+function phGap(s,m){if(L.language!=="Japanese")return null;const t=gmTokens(s),idx=t.map((k,i)=>PH_PART.includes(k)&&i>0?i:-1).filter(i=>i>=0);if(!idx.length)return null;
+ const i=idx[Math.random()*idx.length|0],right=t[i];return{type:"choice",task:`Grammar: which small word is missing? “${t.map((k,j)=>j===i?"___":k).join(" ")}”${m?" ("+m+")":""}`,options:shuffle([right,...shuffle(PH_PART.filter(p=>p!==right)).slice(0,3)]),answer:right,after:t.join(" ")+(GM_EXP[right]?". "+GM_EXP[right]+".":"")}}
+function phQ(item){return item.q||(item.m==="gap"&&phGap(item.s,item.tr))||(item.m==="type"?{type:"type",task:`Write the whole sentence: “${item.tr}”`,accept:[gmTokens(item.s).join(" "),item.s],answer:item.s}:phTiles(item.s,item.tr,item.lead))}
+function genReply(all){const d=shuffle(LIB.dialogs||[])[0];if(!d)return null;const q=phTiles(d[3],d[2],`A friend says: “${d[0]}” (${d[1]}) Answer them`);q.after=d[3];return q}
+function phItem(s,tr,m,key,lead){return{t:"say",s,tr,m,wk:key||"",lead:lead||"",retry:!0}}
+/* 10% of a session is new words, each with three phrases: build it, fix the grammar gap, build a longer one */
+function phEnrich(queue,all,size){
+ const big=size>25,total=big?size:20,fresh=phBank(all).slice(0,big?Math.round(size*.1):2),sent=shuffle(phSentences(all)),extra=[];
+ let si=0;const next=()=>sent.length?sent[si++%sent.length]:null;
+ for(let k=0,n=big?Math.round(size*.1):2;k<n;k++){const x=next();x&&extra.push(phItem(x.s,x.m,"tiles"))}
+ for(let k=0,n=big?Math.round(size*.1):2;k<n;k++){const x=next();x&&extra.push(phItem(x.s,x.m,"gap"))}
+ if((LIB.dialogs||[]).length)for(let k=0,n=big?Math.round(size*.1):2;k<n;k++)extra.push({t:"game",g:"reply",retry:!0});
+ const ws=shuffle(tdStudied(all).filter(w=>tdTestable(w)&&!/\s/.test(w.term)));
+ for(let k=0,n=Math.min(ws.length,big?Math.round(size*.03):1);k<n;k++)extra.push({t:"write",term:ws[k].term,meaning:ws[k].meaning,retry:!0});
+ const keep=Math.max(0,total-fresh.length*4-extra.length);
+ let base=queue;
+ if(base.length>keep){const first=base.filter(x=>!x.retry),rest=shuffle(base.filter(x=>x.retry));base=[...first,...rest].slice(0,keep)}
+ base=shuffle([...base,...extra]);
+ if(!fresh.length)return base;
+ const groups=[];for(let i=0;i<fresh.length;i+=5)groups.push(fresh.slice(i,i+5));
+ const out=[],per=Math.ceil(base.length/groups.length);
+ groups.forEach((g,gi)=>{
+  g.forEach(w=>{out.push({t:"new",w});out.push(phItem(w.example,w.exampleMeaning,"tiles",w.key,`New phrase with ${w.term}. Build it`))});
+  const mine=base.slice(gi*per,(gi+1)*per),later=[];
+  g.forEach(w=>{const m=w.more||w.example,tr=w.moreMeaning||w.exampleMeaning;later.push(phItem(m,tr,"gap",w.key));later.push(phItem(m,tr,"tiles",w.key,"Now make it longer"))});
+  const mid=Math.ceil(mine.length/2);out.push(...mine.slice(0,mid),...later,...mine.slice(mid))});
+ return out}
+/* a miss comes back twice more, each time in a different shape */
+function phAgain(item,all,q){const mk=(x,m)=>({...x,m,q:null,lead:"",rep:1,retry:!0});
+ if(item.t==="say")return item.m==="gap"?[mk(item,"tiles"),mk(item,"gap")]:[mk(item,"gap"),mk(item,"tiles")];
+ if(item.t==="word"){const w=all[item.k],x=w&&(w.example?{s:w.example,m:w.exampleMeaning}:phSentences(all).find(z=>gmTokens(z.s).includes(String(w.term).toLowerCase())));
+  return x?[{...phItem(x.s,x.m,"gap"),rep:1},{...phItem(x.s,x.m,"tiles"),rep:1}]:[{...item,mode:"choice",retry:!0,rep:1},{...item,mode:"type",retry:!0,rep:1}]}
+ if(item.t==="gram"){const g=tdRules(all).find(r=>r.id===item.id),n=g?g.drills.length:1;return[{...item,d:(item.d+1)%n,retry:!0,rep:1},{...item,retry:!0,rep:1}]}
+ if(item.t==="game"&&item.g!=="match"){const same=q&&q.type!=="match"&&q.type!=="flip"&&q.type!=="type"?[{t:"say",q:{...q,options:q.options&&shuffle(q.options),tiles:q.tiles&&shuffle(q.tiles)},retry:!0,rep:1}]:[{...item,retry:!0,rep:1}];return[{...item,retry:!0,rep:1},...same]}
+ if(item.t==="write")return[{...item,retry:!0,rep:1}];
+ return[]}
+function TdNew({w,onNext}){
+ const h=React.createElement;
+ return h("div",{className:"card learn"},h("p",{className:"muted"},"✨ New word"),h("span",{className:"pic",style:{fontSize:"96px",lineHeight:1.2},role:"img","aria-label":w.meaning},w.pic),
+  h("h2",{style:{textAlign:"center"}},w.term," = ",w.meaning),h("p",{className:"muted",style:{textAlign:"center"}},w.native),h("p",null,w.why),
+  h("p",null,"💬 ",h("b",null,w.example),h("br"),w.exampleMeaning),h(Say,{text:w.example}),
+  w.more&&h("p",null,"🌱 Later it grows into:",h("br"),h("b",null,w.more),h("br"),w.moreMeaning),
+  h("button",{type:"button",className:"main wide td-next",onClick:onNext},"Got it, let me use it"))}
+function TdSay({item,onDone}){
+ const h=React.createElement,[q]=useState(()=>phQ(item)),[fb,setFb]=useState(null);
+ const answer=(ok,said)=>{if(fb)return;ok&&chime();setFb({ok,said})},C=q.type==="choice"?Choice:q.type==="tiles"?Tiles:Typed;
+ return h("div",{className:"card learn"},item.rep&&h("p",{className:"muted"},"You missed this one before. Same idea, new angle"),h("p",{className:"en"},q.task),h(C,{q,fb,answer}),
+  fb&&h("div",{className:"fb "+(fb.ok?"good":"bad"),role:"status"},h("b",null,fb.ok?"✅ Correct!":"✏️ It is: "+q.answer),q.after&&h("span",null,q.after),h(Say,{text:item.s||q.after||q.answer}),h("button",{type:"button",className:"main",onClick:()=>onDone(fb.ok,fb.said,q)},"Continue")))}
+function TdWrite({item,onDone,onSkip}){
+ const h=React.createElement,[val,setVal]=useState(""),[busy,setBusy]=useState(!1),[res,setRes]=useState(null),[msg,setMsg]=useState("");
+ async function check(){if(busy||!val.trim())return;setBusy(!0);setMsg("");const o=await grade({task:`Write one short sentence you could say in a real conversation, using ${item.term} (${item.meaning}). Accept any natural, correct sentence.`,min:1},val.slice(0,300));setBusy(!1);if(!o||o.error)return setMsg("Claude is not available here right now. Try again, or skip this one.");setRes(gmClean(o))}
+ return h("div",{className:"card learn"},h("p",{className:"muted"},item.rep?"One more try with this word":"Your own sentence"),h("p",{className:"en"},"Say something real with ",h("b",null,item.term)," (",item.meaning,"). Short is fine. ",L.language==="Japanese"?"Add kara, demo or sorekara if you can.":"Add a connector if you can.",""),
+  !res&&h("form",{onSubmit:e=>{e.preventDefault();check()}},h("input",{value:val,onChange:e=>setVal(e.target.value),autoCapitalize:"off",autoCorrect:"off",spellCheck:"false",placeholder:"your sentence…"}),h("button",{type:"submit",className:"main wide",disabled:busy||!val.trim()},busy?"Checking…":"Check my sentence"),h("button",{type:"button",className:"link",disabled:busy,onClick:onSkip},"Skip this one")),
+  msg&&h("p",{className:"muted",role:"status"},msg),
+  res&&h("div",{className:"fb "+(res.pass?"good":"bad"),role:"status"},h("b",null,res.praise||(res.pass?"Nice!":"Almost.")),(res.good||[]).map((g,k)=>h("span",{key:k},"✅ ",g)),(res.fixes||[]).map((f,k)=>h("span",{key:k},"✏️ ",h("s",null,f.said)," → ",h("b",null,f.better),f.why?" · "+f.why:"")),res.corrected&&h("span",null,"Corrected: ",h("b",null,res.corrected)),h("button",{type:"button",className:"main",onClick:()=>onDone(res.pass,val)},"Continue")))}
 function TodayView(hub){
  const h=React.createElement,today=todayISO(),fresh=k=>{const v=tdLoad(k);return v&&v.date===today?v:null};
  const [sess,setSess]=useState(()=>fresh(TD_KEY)),[boss,setBoss]=useState(()=>tdLoad(TD_BOSS)),[view,setView]=useState(()=>fresh(TD_KEY)?.pos||0),[remote,setRemote]=useState(null);
@@ -426,27 +486,29 @@ function TodayView(hub){
   return()=>{on=!1;clearTimeout(timer)}},[]);
  if(!remote||hub.state==="loading")return h("p",{className:"muted",role:"status"},"Getting today ready…");
  /* record one answer and move the stored position on, so a reload never asks or saves twice */
- function commit(result){
+ function commit(result,q){
   const s=ref.current,item=s.queue[s.pos],queue=[...s.queue],results=[...s.results],pos=s.pos+1;
-  if(result){results.push({...result,retry:!!item.retry});if(!result.ok&&!item.retry&&item.t!=="skip"){const{missed,...again}=item;queue.push({...again,retry:!0})}}
+  if(result){results.push({...result,retry:!!item.retry});
+   if(!result.ok&&item.t==="line"&&!item.retry){const{missed,...again}=item;queue.push({...again,retry:!0})}
+   else if(!result.ok&&!item.rep){phAgain(item,all.current,q).forEach((x,k)=>queue.splice(Math.min(queue.length,pos+(k?10:4)),0,x))}}
   const done=pos>=queue.length;
   if(result&&item.t==="gram"&&!item.retry&&!queue.slice(pos).some(x=>x.t==="gram"&&x.id===item.id&&!x.retry)){
    const mine=results.filter(r=>r.id.startsWith("gram:"+item.id+":")&&!r.retry),score=Math.round(100*mine.filter(r=>r.ok).length/mine.length),prev=cache("journal:grammar")[item.id]||{id:item.id},rec={...prev,best:Math.max(Math.min(score,90),prev.best||0),last:today};
    cache("journal:grammar",{...cache("journal:grammar"),[item.id]:rec});put("grammar",item.id,rec)}
   keep({...s,queue,results,pos,done});
   if(done){const first=results.filter(r=>!r.retry);put("runs","today-"+today,{ts:Date.now(),lesson:"today",floor:"today",date:today,results,questions:first.length,firstTry:first.filter(r=>r.ok).length})}}
- function start(size){const queue=size>25?tdPlanBig(all.current,remote,size):tdPlan(all.current,remote);keep({date:today,queue,pos:0,results:[],done:!1});setView(0);window.scrollTo(0,0)}
+ function start(size){const queue=phEnrich(size>25?tdPlanBig(all.current,remote,size):tdPlan(all.current,remote),all.current,size);keep({date:today,queue,pos:0,results:[],done:!1});setView(0);window.scrollTo(0,0)}
  const next=()=>{setView(ref.current.pos)};
  /* another round after the mix is done: new words are added to the same session, so today’s results stay together */
- function more(size){const s=ref.current,add=size>25?tdPlanBig(all.current,remote,size):tdPlan(all.current,remote);if(!add.length)return;keep({...s,queue:[...s.queue,...add],pos:s.queue.length,done:!1});setView(s.queue.length);window.scrollTo(0,0)}
+ function more(size){const s=ref.current,add=phEnrich(size>25?tdPlanBig(all.current,remote,size):tdPlan(all.current,remote),all.current,size);if(!add.length)return;keep({...s,queue:[...s.queue,...add],pos:s.queue.length,done:!1});setView(s.queue.length);window.scrollTo(0,0)}
  let body;
  if(!sess||(!sess.queue.length&&!sess.done)){
   const plan=tdPlan(hub.all,remote),n=t=>plan.filter(x=>x.t===t).length;
   body=h("div",{className:"card learn"},h("h2",null,"Today"),
-   plan.length?h(React.Fragment,null,h("p",{className:"muted"},[n("word")&&`${n("word")} words`,n("line")&&`${n("line")} tricky lines`,n("gram")&&"1 grammar structure"].filter(Boolean).join(" · ")),
+   plan.length||phBank(hub.all).length?h(React.Fragment,null,h("p",null,"Each session brings new words (10% of the questions), taught inside phrases. Anything you miss comes back twice, in a different shape."),h("p",{className:"muted"},[n("word")&&`${n("word")} words`,n("line")&&`${n("line")} tricky lines`,n("gram")&&"1 grammar structure"].filter(Boolean).join(" · ")),
      h("button",{type:"button",className:"main wide",onClick:()=>start(0)},"▶ Quick mix · about 20 questions"),h("button",{type:"button",className:"main wide",onClick:()=>start(100)},"▶ Long · up to 100 questions"),h("button",{type:"button",className:"main wide",onClick:()=>start(300)},"▶ Full challenge · up to 300 questions"),h("p",{className:"muted"},"Words that are due count for your levels once. The rest of a long session is practice rounds, so you can stop any time."))
     :h("p",{className:"muted"},"Nothing is due today. Add words or play a lesson, then come back."))}
- else if(view>=sess.queue.length)body=h(TdSummary,{results:sess.results,onMore:tdPlan(hub.all,remote).length?more:null});
+ else if(view>=sess.queue.length)body=h(TdSummary,{results:sess.results,onMore:tdPlan(hub.all,remote).length||phBank(hub.all).length?more:null});
  else{
   const item=sess.queue[view],live=view===sess.pos,skip=h(TdSkip,{key:"s"+view,onSkip:()=>{commit(null);next()}});
   let step=skip;
@@ -456,8 +518,11 @@ function TodayView(hub){
      /* only the first answer of the day moves the level */
      if(!item.retry){const r=tdApply(w,ok,today,how);note=r.note;hub.save([r.rec]);put("practice",String(Date.now()),r.log)}
      commit({id:"word:"+item.k,ok,label:w.term+" = "+w.meaning,said,answer});return note}})}
+  else if(item.t==="new"){step=h(TdNew,{key:view,w:item.w,onNext:()=>{if(ref.current.pos===view){const w=item.w;all.current[w.key]||hub.save([{key:w.key,term:w.term,native:w.native,meaning:w.meaning,example:w.example,exampleMeaning:w.exampleMeaning,theme:w.theme,level:1,n:0,last:today,up:"",on:today,date:today,added:today,source:"today"}]);commit(null)}next()}})}
+  else if(item.t==="say"){step=h(TdSay,{key:view,item,onDone:(ok,said,q)=>{commit({id:"say:"+(item.s||q.answer),ok,label:item.tr||String(q.task).slice(0,90),said,answer:q.answer},q);next()}})}
+  else if(item.t==="write"){step=h(TdWrite,{key:view,item,onSkip:()=>{commit(null);next()},onDone:(ok,said)=>{commit({id:"write:"+item.term,ok,label:"Your sentence with "+item.term,said,answer:""});next()}})}
   else if(item.t==="game"&&!GAMES[item.g]){step=h(GmSkip,{key:view,onSkip:()=>{commit(null);next()}})}
-  else if(item.t==="game"){step=h(GameQ,{key:view,gen:GAMES[item.g],all:hub.all,label:"Game · "+GAME_INFO[item.g][1],onSkip:()=>{commit(null);next()},onDone:(ok,q)=>{gmCount(item.g,ok?1:0,1);commit({id:"game:"+item.g,ok,label:GAME_INFO[item.g][1]+": "+String(q.task).slice(0,70),answer:q.answer});next()}})}
+  else if(item.t==="game"){step=h(GameQ,{key:view,gen:GAMES[item.g],all:hub.all,label:"Game · "+GAME_INFO[item.g][1],onSkip:()=>{commit(null);next()},onDone:(ok,q)=>{gmCount(item.g,ok?1:0,1);commit({id:"game:"+item.g,ok,label:GAME_INFO[item.g][1]+": "+String(q.task).slice(0,70),answer:q.answer},q);next()}})}
   else if(item.t==="line"){
    const song=SONGS.find(s=>s.url===item.url);
    if(song&&song.lines&&song.lines[item.i])step=h(TdLine,{key:view,item,song,onNext:next,
@@ -892,7 +957,7 @@ Answer: <<<${val.slice(0,800)}>>>
 Pass only if the meaning and the grammar are right; ignore small typos and punctuation. Reply with only JSON: {"pass":boolean,"praise":"what was right, one sentence","fixes":[{"said":"","better":"","why":""}],"corrected":"full correct translation"}`);if(!o)return;setRes(o);put("texts",String(Date.now()),{lesson:"gate-translator",task:text,text:val,result:o});o.pass===!0&&onWin(!0)}
 return H("div",{className:"card learn"},H("h2",null,"🌍 The translator"),!text?H(React.Fragment,null,H("label",{className:"muted",htmlFor:"native"},"Your language"),H("select",{id:"native",className:"search",value:lang,onChange:e=>setLang(e.target.value)},[...new Set([lang,"Portuguese","English","Spanish"])].map(x=>H("option",{key:x},x))),H("button",{type:"button",className:"main wide",disabled:busy,onClick:make},busy?"Writing your text…":"Give me a text")):H(React.Fragment,null,H("p",{className:"en"},text),H("textarea",{className:"search",rows:5,value:val,onChange:e=>setVal(e.target.value),placeholder:`In ${L.language}`,autoCapitalize:"off",disabled:!!res?.pass}),res&&H("div",{className:"fb "+(res.pass?"good":"bad"),role:"status"},H("b",null,res.pass?"✅ Trial passed!":"✏️ Not yet"),H("span",null,str(res.praise,300)),(res.fixes||[]).slice(0,3).map((f,i)=>H("span",{key:i},H("s",null,str(f.said))," → ",H("b",null,str(f.better)),". ",str(f.why,300)))),!res?.pass&&H("button",{type:"button",className:"main wide",disabled:busy||!val.trim(),onClick:check},busy?"Checking…":"Check my translation")),msg&&H("p",{className:"muted",role:"status"},msg),H("button",{type:"button",className:"link",onClick:onExit},"Back to the goals"))}
 /* ---------- games: fun ways to remember and build sentences, made from the learner's own words ---------- */
-const gmKinds=()=>L.language==="Japanese"?["match","odd","fix","dictation"]:["match","dictation"],
+const gmKinds=()=>L.language==="Japanese"?["match","reply","fix","dictation"]:((LIB.dialogs||[]).length?["match","reply","dictation"]:["match","dictation"]),
 GM_GENERIC=["Other","From songs","Added by me"],GM_PART=["wa","ga","o","ni","de","no","to","mo"],
 GM_EXP={o:"o marks the thing you do something to",ni:"ni marks the place you go to, or where something is",de:"de marks where an action happens",no:"no links the owner and the thing",to:"to means “and” or “with”"},
 gmTokens=s=>s.replace(/[.,!?]/g,"").split(/\s+/).map(t=>t.toLowerCase());
@@ -917,8 +982,8 @@ function genRemix(all){const words=tdStudied(all).filter(w=>tdTestable(w)&&!/\s/
   const nt=t.map((k,j)=>j===i?r.term.toLowerCase():k),dis=[w.term.toLowerCase(),...shuffle(GM_PART.filter(p=>!nt.includes(p)))].slice(0,2);
   return{type:"tiles",task:`“${t.join(" ")}”${x.m?" ("+x.m+")":""}. Replace ${w.term} (${w.meaning}) with ${r.term} (${r.meaning}) and build the new sentence.`,tiles:shuffle([...nt,...dis]),accept:[nt.join(" ")],answer:nt.join(" "),after:`${r.term} = ${r.meaning}`}}return null}
 function genDictation(all){const w=shuffle(tdStudied(all).filter(w=>tdTestable(w)))[0];if(!w)return null;return{type:"type",task:"Listen and type what you hear.",say:w.native||w.term,accept:[w.term,w.native,...tdForms(w.term,w.meaning)].filter(Boolean),answer:w.term,after:`${w.term} = ${w.meaning}`}}
-const GAMES={match:genMatch,odd:genOdd,fix:genFix,dictation:genDictation},
-GAME_INFO={match:["🃏","Memory match","flip cards and find the pairs"],odd:["🕵️","Odd one out","find the word that does not belong"],fix:["🔧","Fix the mistake","spot the wrong small word"],dictation:["🎧","Dictation","hear it, then type it"]};
+const GAMES={match:genMatch,reply:genReply,fix:genFix,dictation:genDictation},
+GAME_INFO={match:["🃏","Memory match","flip cards and find the pairs"],reply:["💬","Answer a friend","they say something, you build the reply"],fix:["🔧","Fix the mistake","spot the wrong small word"],dictation:["🎧","Dictation","hear it, then type it"]};
 function MemoryBoard({q,fb,answer}){
  const h=React.createElement,[cards]=useState(()=>shuffle(q.pairs.flatMap(([w,m],i)=>[{id:i+"w",pair:i,text:w,word:!0},{id:i+"m",pair:i,text:m}]))),[open,setOpen]=useState([]),[done,setDone]=useState([]),[tries,setTries]=useState(0),lock=useRef(!1);
  const flip=i=>{if(fb||lock.current||open.includes(i)||done.includes(cards[i].pair))return;const c=cards[i];c.word&&speak(c.text);const o=[...open,i];setOpen(o);

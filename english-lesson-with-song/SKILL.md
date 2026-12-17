@@ -9,7 +9,7 @@ description: Use for English study sessions with spaced repetition, corrections,
 Unless the learner asks for a chat class, the session is a game page, and the rules below about words, levels, hints and corrections apply inside it.
 
 ### 1. Before building (in chat, short)
-Read the profile and state file. Agree on theme (homework first), mode, and any other choice the rules below ask for. One round of questions, then build.
+Read the profile and state file. Agree on theme (homework first) and any other choice the rules below ask for. Never ask for a class mode: song study (Deep dive) lives in the journal as Line by line. One round of questions, then build.
 
 ### 2. Build from the fixed template (never write new UI code for a class)
 The game is one **study journal** with a single permanent link: a chapter per study day (replayable) and a vocabulary list. Never publish a new link per class.
@@ -128,9 +128,9 @@ Each text asks for slightly more than the last correct one, within their level. 
 
 After every text, including the final one, correct it first. Then suggest 1-2 small improvements (less repetition, more natural or more interesting), showing before and after and why. Prefer known words they did not use, oldest first. Never suggest a word or connector the learner has not studied: save it for a later class, where it gets a card and practice. Supplied or copied words are not evidence for moving up. Never give suggestions as hints before they answer.
 
-## Class modes: Quick class or Deep dive
-After the recall, offer both and let the learner choose; they can switch on another day.
-- **Quick class:** 3 to 5 new items, exercises, mix, final story, song.
+## Class and song study
+Do not ask the learner to choose a class mode. A class is always the themed flow below. Song study happens in the journal (My songs, Line by line); run a Deep dive in chat only if they ask for it.
+- **Class:** 3 to 5 new items, exercises, mix, final story, song.
 - **Deep dive:** study one song line by line, with no new-word cap. Offer one suggested song plus 2-3 others, each with how much is left to reach all words Strong (L4+). Save the resume point and weak words; one line mastered counts as progress for the day. Ask them to listen to the song, then quiz line by line.
 
 ## Final story and mastery over days

@@ -40,6 +40,6 @@ On first use the skill asks about your level and story topics. For each new them
 
 Each class has a theme you pick from three suggestions, and songs of the same theme build up an album PDF with study notes. Each class also ends with a daily report PDF (progress graphs, words by level, mistakes to review). With the Google Drive connector, files are organised as `<Language> Lessons / theme / date`. Claude asks before starting a topic, so you can skip what you are not in the mood for.
 
-Lessons push for longer sentences, follow a real conversation order and teach one phrase you can use right away. Choose a Quick class or a song Deep dive. Words count as Seen, Practicing or Mastered, and mastery needs correct use on several days.
+Lessons push for longer sentences, follow a real conversation order and teach one phrase you can use right away. Song study lives in the study journal, line by line. Words count as Seen, Practicing or Mastered, and mastery needs correct use on several days.
 
 With the Suno connector (`https://api.suno.com/mcp`, added as a custom connector), Claude can create the song after you approve the credit use, show both versions, link your pick in the study PDF and collect picks in a playlist. It does not download audio unless you ask.

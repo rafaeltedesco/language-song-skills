@@ -48,6 +48,7 @@ Each word's `pic` must show that word and nothing that names another word (a doo
 **Keep it light (overrides any rule below that asks for more words, more exercises or longer texts).**
 - A class has at most 4 floors: recall (up to 3 items), 3 new words (never more than 5), using them with one grammar point, and the story. About 20 answers, at most 3 written answers, and a story of 3 sentences. The song is earned through the goals in section 4; extra practice waits for a later class.
 - Every meaning, option and task reads only one way. Never list a bare word with two readings ("right?" was read as the direction, not "isn't it?"): add a few words of context, e.g. `isn't it? (asks someone to agree)`, `left (direction)`. A miss caused by a badly worded question does not count against the learner.
+- A word's `meaning` is put inside questions, so keep it to a short gloss (about 6 words or fewer, one reading). Never put teaching notes, comparisons or "next time" remarks in it (e.g. no "(sochira = ...)"); those go in the `rules` card or the word's example. A prompt should read as one clear question.
 - Never show a word the learner has not studied, in tasks, corrections or suggestions. A new word always gets its card, explanation and practice first, a few per class.
 - Always point out real mistakes, after saying what was right. Never present a text with mistakes as all correct.
 

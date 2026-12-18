@@ -155,6 +155,12 @@ When a phrase brings a new rule (a conjugation, verb form, ending, particle or s
 ## Kana practice
 At the start of a class, ask whether they want kana practice. Track each hiragana and katakana character like a word (level, last-practised date, look-alikes), add at most 5 new ones per session, include reading exercises without romaji, drill look-alikes together, and count kana apart from words.
 
+## Kana & Kanji tab (in the journal)
+The journal has a **🔤 Kana & Kanji** tab for Japanese: three sub-tabs, **Hiragana**, **Katakana** and **Kanji**, so the learner chooses which script to practise that day by clicking its tab. Each tab lists its **goals** (hiragana and katakana: the vowels, each consonant row, then the voiced and P rows; kanji: numbers, days of the week, Japan and people, size and place, doors and signs, everyday verbs). A goal is done when every item in it reaches level 3. **Learn 3 new** shows each item on a card (reading, a word it appears in, look-alikes to avoid), then three exercises and a mixed check; **Practise** asks 10 questions on items already met, weakest and least recent first. Levels follow the usual rules: choosing the answer supports level 2 at most, typing it level 3, reading a whole word level 4, and level 5 needs a typed word on 3 different days after a gap; one step up a day at most, and a miss drops a level. Progress is saved to the `kana` collection (one document per character: `lvl`, `days`, `last`, `up`, `n`, `miss`), so declare the db rule `{"path": "kana", "read": "owner", "write": "owner"}`.
+- Read `kana` with the class results and copy the levels into the state file's Kana section (hiragana, katakana and kanji apart, each with Seen / Practicing / Mastered); use them to choose what the lesson's kana block drills.
+- The built-in kanji set is small and tied to everyday words. To add more, put rows in `library.json` as `kanji`: `[char, meaning, readings, word, word in kana, word in romaji, word meaning, group name]`. New groups appear as new goals. Only add kanji the learner asked for or met in class.
+- The tab only shows for Japanese journals. Reading words are built from the learner's own lesson words, so a word appears only when all its kana have been met.
+
 ## PDF template
 Both PDFs come from `scripts/make_pdfs.py`, so every class looks the same. Do not write new layout code unless the learner asks to change the template.
 - Report: `python scripts/make_pdfs.py report report.json "Japanese Daily Report YYYY-MM-DD.pdf"` (fields in `references/example-report.json`).

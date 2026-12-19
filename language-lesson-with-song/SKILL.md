@@ -108,6 +108,9 @@ The db capability also needs rules `{"path": "words", "read": "owner", "write": 
 6. Mix the new words so the learner has to tell them apart.
 7. Finish with a short text joining new and known words, then offer the song.
 
+## Build complex expressions word by word
+When an expression or sentence contains several words or structures the learner has not studied (for example "saki ni iku": saki + ni + iku), never present it whole. First teach every unknown part on its own, one at a time, each with its meaning, script or pronunciation and a picture when possible. Then build the expression in steps, adding one piece per step (iku, then ni iku, then saki ni iku, then the polite form), saying after each step what the new piece does and what the grammar is (particle roles, verb forms, why a noun works like an adverb here). Give a short example for each step and one exercise on the finished expression only after all its parts were taught. Parts already studied are only named, not re-taught. The same applies in the journal's `bank`, `dialogs` and chapter cards: an expression with unstudied parts needs a card per part, in build-up order, before the full expression card. Count the parts as new words, not as one item.
+
 ## Sentence ladder (push longer, richer sentences)
 Use it for every new item.
 1. **Translate:** give one sentence in the explanation language that needs the new item; the learner writes it in the target language.

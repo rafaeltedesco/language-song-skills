@@ -97,7 +97,7 @@ The db capability also needs rules `{"path": "words", "read": "owner", "write": 
 
 ## Session method
 1. Start by recalling the previous session's items without hints, also for a second session on the same day. Practise missed ones first, then continue with new items.
-2. Introduce 3 new words or expressions per session by default, more if answers come easily and there is time, fewer if the learner asks. Teach one at a time: the word, its meaning, pronunciation or script, a picture when image search works, a breakdown of each part of a phrase, examples, then exercises.
+2. Introduce 3 new words or expressions per session by default, more if answers come easily and there is time, fewer if the learner asks. Teach one at a time: the word, its meaning, pronunciation or script, a picture when image search works, a breakdown of each part of a phrase, examples, then exercises. Phrases made of unstudied words follow "Build complex expressions word by word" below.
 3. Never ask the learner to produce something that has not been introduced. A list of words to learn later does not count.
 4. Give 3 different exercises per new item, one at a time, and move on after 3 correct. Then mix the new items; on a miss give 3 more on that item and mix again. End with the final story exercise below.
 5. Say which language to answer in, never put the answer in the hint, and let the learner answer before correcting. Explain the mistake briefly and give a similar exercise.
@@ -118,6 +118,9 @@ The db capability also needs rules `{"path": "words", "read": "owner", "write": 
 - Kana practice: split new words sound by sound, include some reading exercises without romaji, add at most 5 new kana per session, drill look-alikes, and drop romaji for characters read reliably.
 - Build sentences gradually with particles and connectors (kara, demo, sorekara).
 - Songs are mostly Japanese, with some lines in the learner's language or English to anchor meaning. Traditional instruments only if the album's style welcomes them. Suno may reject "itadakimasu" in lyrics, so avoid it.
+
+## Build complex expressions word by word
+When an expression or sentence contains several words or structures the learner has not studied (for example "saki ni iku": saki + ni + iku), never present it whole. First teach every unknown part on its own, one at a time, each with its meaning, script or pronunciation and a picture when possible. Then build the expression in steps, adding one piece per step (iku, then ni iku, then saki ni iku, then the polite form), saying after each step what the new piece does and what the grammar is (particle roles, verb forms, why a noun works like an adverb here). Give a short example for each step and one exercise on the finished expression only after all its parts were taught. Parts already studied are only named, not re-taught. The same applies in the journal's `bank`, `dialogs` and chapter cards: an expression with unstudied parts needs a card per part, in build-up order, before the full expression card. Count the parts as new words, not as one item.
 
 ## Sentence ladder (push longer, richer sentences)
 Use it for every new item.

@@ -93,6 +93,7 @@ The journal also has a **Grammar lab** tab: one card per structure (why it is bu
 The db capability also needs rules `{"path": "words", "read": "owner", "write": "owner"}` and `{"path": "practice", "read": "owner", "write": "owner"}`. Before changing levels, read both collections: add words the learner added (`source: "you"` or `"daily"`) to the state file, merge practice level changes, then publish the new `library.js`. In-page levels move at most one step per word per day, and mastering needs a clean answer after 2 days without use and correct use on 3 days.
 
 ## Progress state
+- If the learner has a `learning-style.md` record (from `learning-style-memory`), read it first: it sets how they like to talk, study and sing. Keep habits and preferences there, and this language's words, levels and mistakes here.
 - Keep a progress record: profile, interests, words with mastery levels, grammar patterns, recurring mistakes, themes and a daily log. Use memory if available; otherwise give the learner a progress file at the end and ask them to attach it next time.
 - Read it before the first exercise and update it after the session.
 - Levels: L1 just learned, L2 recognizes, L3 produces with a hint, L4 uses it in own sentences in 2+ contexts, L5 automatic. Move up only on correct recall on a later day; move down on a miss.

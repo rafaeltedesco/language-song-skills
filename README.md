@@ -7,6 +7,7 @@ Study a language with spaced repetition, then get lyrics and a style prompt for 
 | `japanese-lesson-with-song` | Japanese lessons with romaji and kana |
 | `english-lesson-with-song` | English vocabulary, sentence building and corrections |
 | `language-lesson-with-song` | The same method for any language |
+| `learning-style-memory` | Remembers how you like to talk, study and sing, and carries it to a new language |
 
 ## Study game
 Each session is played as a game whose theme follows what you study that day: recall, new words, grammar floors, translation, writing with in-game corrections and a free story. A new song is earned through goals; the song studio then lets you choose the style and a male, female or duet voice, and the song is created in the chat. Every skill builds the game from the same template (`assets/game_template.html`, `scripts/build_game.py`). The game needs artifacts; without them the class runs in chat. In-game corrections use the Claude usage of whoever is playing.
@@ -34,10 +35,15 @@ The Japanese journal has a **🔤 Kana & Kanji** tab with separate **Hiragana**,
 ## Grammar lab
 A journal tab to practise one structure at a time: why it is built that way, examples and short drills. Paste a sentence you saw into **I saw this** and Claude explains it and builds drills from it (this uses the player's Claude usage).
 
+## Learning style memory
+`learning-style-memory` works next to any lesson skill. It notices how you learn, separately from what you know in each language: how you like corrections and explanations, how many new words a class should bring, which exercises and song formats helped words stick, the situations you study for, your music taste, and mistakes that come from your native language. It keeps that in your memory (or a `learning-style.md` file you keep) and lets you see, change or delete it.
+
+When you want another language, say so: your current progress stays as it is, the new language starts with the same style of conversation, classes and songs, and Claude asks only what is new (your level and the script). It checks your native-language mistake habits and words you already know from other languages against the new one, and you can switch back any time.
+
 ## Install in Claude
 1. Download the skill's `.zip` from the `dist/` folder.
 2. In Claude, open the skills settings and upload it (availability depends on your plan and organization).
-3. Say "Start Japanese lesson", "Start English lesson" or name the language you want to study.
+3. Say "Start Japanese lesson", "Start English lesson" or name the language you want to study. Install `learning-style-memory` too to keep your study style across sessions and languages.
 
 On first use the skill asks about your level and story topics. For each new theme album it asks which music style you want (or whether to keep an earlier one) and for reference artists or songs. Turn memory on so your profile and progress carry over between chats.
 

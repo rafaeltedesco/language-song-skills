@@ -38,7 +38,7 @@ Read the style before the language progress at the start of every session. Let i
 When the learner says they want to study another language:
 1. Ask whether it replaces the current one for now or runs alongside it. Either way, keep the current language's progress untouched so they can come back.
 2. Start an empty progress record for the new language and use its lesson skill if one is installed (English, Japanese); otherwise use `language-lesson-with-song`.
-3. Carry over the whole style. Do not ask again for anything it already answers. Ask only what is new: current level in the new language, whether they read its script, and whether explanations stay in the same language.
+3. Carry over the whole style. Do not ask again for anything it already answers. Ask only what is new: whether they read its script and whether explanations stay in the same language. Find the level with the placement check below instead of asking for it.
 4. Carry over goals, not content. The same situations become the first themes in the new language. Words are not copied, but a concept they struggled with before (for example this / that / it) is checked early.
 5. Check the native-language habits against the new language: keep the ones that apply, mark the ones that do not, and warn about new traps the new language brings.
 6. Build bridges from languages they already know, including earlier target languages: cognates, loanwords and false friends with the new language, taught as contrast pairs.
@@ -47,11 +47,23 @@ When the learner says they want to study another language:
 
 To switch back, load that language's progress and continue where it stopped, with the current style.
 
+## Placement check (new language)
+Offer it before the first class; the learner can skip it and say their level instead.
+- 5 to 10 questions, one at a time, in the situations from their goals. Start very easy (greetings, numbers, "I am…") and go up a step after each right answer and down after a miss: recognise a word, understand a short sentence, build a sentence, answer a question freely.
+- Accept "I don't know" without penalty, explain nothing new during the check, and stop early after two misses in a row at the same step.
+- Give the result in one line (for example "you understand simple sentences; we start by building your own"), set the starting level and the first themes from it, and record any word they already produced as Seen in the new language's progress. It is a starting point, never an official level.
+
+## Keeping a paused language alive
+A language that is paused, not dropped, gets a short review so it does not fade.
+- About once a week, or when a session starts after 7 or more days away from it, offer a 3-minute round: 5 of its words closest to slipping (highest level, longest unused), one line of one of its songs from memory, and one sentence in a situation from their goals.
+- Use only items from that language's progress, apply its own level rules, and update that progress, not the active one.
+- If they say no twice in a row, offer it less often; if they say they dropped the language, stop and mark it dropped in the style.
+
 ## Record layout
 ```
 # Learning style (updated YYYY-MM-DD)
 Native language: … · Explanations in: …
-Languages: <language> (active, level …), <language> (paused, YYYY-MM-DD)
+Languages: <language> (active, level …), <language> (paused since YYYY-MM-DD, last review YYYY-MM-DD)
 ## Conversation
 ## Learning
 ## Goals and situations

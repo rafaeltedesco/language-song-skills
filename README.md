@@ -38,7 +38,7 @@ A journal tab to practise one structure at a time: why it is built that way, exa
 ## Learning style memory
 `learning-style-memory` works next to any lesson skill. It notices how you learn, separately from what you know in each language: how you like corrections and explanations, how many new words a class should bring, which exercises and song formats helped words stick, the situations you study for, your music taste, and mistakes that come from your native language. It keeps that in your memory (or a `learning-style.md` file you keep) and lets you see, change or delete it.
 
-When you want another language, say so: your current progress stays as it is, the new language starts with the same style of conversation, classes and songs, and Claude asks only what is new (your level and the script). It checks your native-language mistake habits and words you already know from other languages against the new one, and you can switch back any time.
+When you want another language, say so: your current progress stays as it is, the new language starts with the same style of conversation, classes and songs, and Claude asks only what is new (your level and the script). A short placement check (5 to 10 questions that get harder as you answer) finds your level in the new language. It checks your native-language mistake habits and words you already know from other languages against the new one. A paused language gets a 3-minute review about once a week so it does not fade, and you can switch back any time.
 
 ## Install in Claude
 1. Download the skill's `.zip` from the `dist/` folder.
